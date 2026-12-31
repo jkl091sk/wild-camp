@@ -209,7 +209,7 @@ dialog span{min-width:64px;text-align:center}
 </style>
 <script>
 { const c = document.documentElement.classList; let s = null; try { s = localStorage.getItem('still'); } catch { }
-  c.add('js', (s ? s === '1' : matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'still' : 'live'); }
+  c.add('js', s === '1' ? 'still' : 'live'); }
 </script>
 </head>
 <body>

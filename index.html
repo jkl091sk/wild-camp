@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ru">
+<!--
+  Страница игры WILD CAMP для GitHub Pages.
+  Установщик и ZIP лежат не здесь, а в выпуске (Releases) с меткой v1.11.0.
+  Адрес выпуска страница узнаёт сама по адресу сайта вида ИМЯ.github.io/РЕПОЗИТОРИЙ.
+  Если сайт откроется на своём домене, впишите репозиторий в строке const repo в конце файла.
+  Новая версия игры: замените в этом файле «1.11.0», размеры и контрольные суммы.
+  Русский текст написан прямо в странице, английский в data-en.
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wild Camp: последние дни</title>
+<meta name="description" content="Кооперативное выживание в лесу для 1–8 игроков. Скачать для Windows 10 и 11.">
+<meta name="theme-color" content="#0b102e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wild Camp: последние дни">
+<meta property="og:description" content="Кооперативное выживание в лесу для 1–8 игроков. Для Windows 10 и 11.">
+<!-- Для картинки в соцсетях нужен полный адрес сайта: <meta property="og:image" content="https://ВАШ-САЙТ/page/share.jpg"> -->
+<link rel="icon" type="image/png" href="page/icon.png">
+<link rel="preload" as="image" href="page/hero.jpg">
+<style>
+@font-face{font-family:Oswald;src:url(page/fonts/Oswald-Medium.ttf);font-weight:500;font-display:swap}
+@font-face{font-family:"Roboto Condensed";src:url(page/fonts/RobotoCondensed.ttf);font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--sky:#0b102e;--pine:#0f2a1c;--pine2:#173a28;--cream:#efe3c8;--soft:#c3cdb4;--fire:#f08a2c;--ink:#1d2417;--paper:#e9ddbf}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--pine);color:var(--cream);font:400 18px/1.5 "Roboto Condensed","Arial Narrow",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+img,video{display:block;max-width:100%;height:auto}
+h2,h3,.btn,nav,.clock{font-family:Oswald,"Arial Narrow",Arial,sans-serif;font-weight:500}
+h2{font-size:clamp(32px,4.4vw,52px);line-height:1.1;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--fire);outline-offset:3px}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:54px;padding:10px 26px;border:0;border-radius:4px;background:var(--fire);color:#23130a;font-size:20px;line-height:1.2;text-decoration:none;cursor:pointer}
+.btn:hover{background:#ffa44c}
+.btn.quiet{background:rgba(11,16,46,.72);color:var(--cream);box-shadow:inset 0 0 0 2px var(--cream)}
+.btn.quiet:hover{background:var(--cream);color:var(--sky)}
+
+/* the campfire */
+.hero{position:relative;background:var(--sky);min-height:min(100svh,62vw);display:flex;flex-direction:column;isolation:isolate}
+.hero>img{position:absolute;z-index:-1;inset:auto 0 0 0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+nav{display:flex;gap:clamp(16px,2.6vw,36px);align-items:center;padding:14px max(5vw,16px);overflow-x:auto;font-size:18px}
+nav a{flex:none;text-decoration:none;padding:10px 0}
+nav a:hover{color:var(--fire)}
+#lang{margin-left:auto;flex:none;min-width:48px;min-height:44px;border:0;border-radius:4px;background:rgba(239,227,200,.14);color:var(--cream);font:inherit;cursor:pointer}
+#lang:hover{background:var(--cream);color:var(--sky)}
+.name{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(14px,2.4vw,36px) 16px 0}
+h1 img{width:min(760px,86vw);height:auto}
+h1 span{display:block;margin-top:14px;color:var(--fire);font:500 clamp(22px,2.4vw,32px)/1.1 Oswald,"Arial Narrow",sans-serif;letter-spacing:.12em;text-shadow:0 2px 6px var(--sky)}
+.name p{margin:16px 0 22px;font-size:clamp(18px,1.6vw,21px);max-width:34em;text-shadow:0 1px 5px var(--sky),0 0 14px var(--sky)}
+.go{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.grass{height:26px;margin-top:-26px;position:relative;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='27'%3E%3Cpath fill='%230f2a1c' d='M0 27V17l5 5 4-14 5 15 6-9 5 8 7-20 5 19 8-11 4 10 9-6 4 7 6-17 7 18 6-12 6 11 5-7 6 8 7-22 6 20 7-8 6 9 6-15 6 14 8-10 5 10 6-18 7 17 6-7 5 8 8-13 5 12 6-6 8 7v9z'/%3E%3C/svg%3E") repeat-x 0 100%}
+
+/* the film */
+.film video{width:100%;aspect-ratio:16/9;background:#000;border-radius:6px}
+.film h2{margin-bottom:24px}
+
+/* a day in the forest */
+.day{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
+.day:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.65fr)}
+.day:nth-of-type(even) .shot{order:2}
+.shot{padding:0;border:0;background:none;cursor:zoom-in;display:block;width:100%;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover;aspect-ratio:16/9;transition:transform .5s}
+.shot:hover img{transform:scale(1.025)}
+.day .text{padding:clamp(28px,3.4vw,60px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.day h2{font-size:clamp(30px,3.1vw,46px)}
+.day p{margin-top:14px;max-width:30em}
+.clock{padding:3px 14px 5px;margin-bottom:18px;border:5px solid #22241f;border-radius:9px;background:#9aab7c;color:#1c2417;font-size:27px;line-height:1.2}
+.noon{background:#9fd0e4;color:#10281c}.dusk{background:#454f5b}.night{background:#111a3d}.dawn{background:#e9c2ae;color:#2b1a1c}
+.shot:focus-visible{outline-offset:-4px}
+
+/* pictures */
+.wall{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:28px}
+.wall .shot{grid-column:span 2;border-radius:6px}
+.wall .shot:nth-child(-n+2){grid-column:span 3}
+
+/* what else */
+.more{background:var(--pine2)}
+.more dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px clamp(24px,4vw,64px);margin-top:34px}
+.more dt{font:500 24px/1.2 Oswald,"Arial Narrow",sans-serif}
+.more dd{margin-top:6px;color:var(--soft)}
+
+/* the paper with the files */
+.paper{background:var(--paper);color:var(--ink)}
+.paper :focus-visible{outline-color:#8a3d06}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,96px)}
+.files{display:grid;gap:12px;margin:26px 0 20px}
+.files .btn{justify-content:space-between;min-height:72px;font-size:23px;text-align:left}
+.files small{flex:none;font:500 17px "Roboto Condensed",Arial,sans-serif}
+.files .zip{background:var(--ink);color:var(--cream)}
+.files .zip:hover{background:#364229}
+.paper h3{font-size:25px;line-height:1.2;margin:30px 0 8px}
+.steps{counter-reset:n;margin-top:26px}
+.steps li{counter-increment:n;position:relative;padding:0 0 20px 54px}
+.steps li::before{content:counter(n);position:absolute;left:0;top:-1px;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--paper);font:500 19px/36px Oswald,Arial,sans-serif;text-align:center}
+.steps b,.paper p b{font-weight:700}
+.keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin-top:4px}
+.keys div{display:flex;gap:12px;align-items:baseline;padding:7px 0;border-top:1px solid rgba(29,36,23,.25)}
+.keys dt{flex:none;width:88px;font:500 17px/1.3 Oswald,Arial,sans-serif}
+summary{cursor:pointer;padding:10px 0;min-height:44px}
+code{font:14px/1.5 Consolas,monospace;overflow-wrap:anywhere}
+footer{padding:34px max(5vw,16px) 44px;color:var(--soft);font-size:16px}
+footer .in{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}
+footer img{width:170px}
+
+/* one picture, large */
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(6,10,20,.95);color:var(--cream)}
+dialog[open]{display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr)}
+dialog img{width:100%;height:100%;object-fit:contain}
+dialog div{display:flex;gap:10px;align-items:center;justify-content:center;padding:10px 12px 14px}
+dialog button{min-width:52px;min-height:48px;padding:6px 16px;border:0;border-radius:4px;background:var(--cream);color:var(--ink);font:500 18px Oswald,Arial,sans-serif;cursor:pointer}
+dialog button:hover{background:var(--fire)}
+#count{min-width:4.5em;text-align:center}
+
+@media(max-width:1100px){
+  .hero{min-height:0}
+  .hero>img{height:auto;aspect-ratio:16/9;min-height:400px;object-position:47% 100%;-webkit-mask:linear-gradient(transparent,#000 34%);mask:linear-gradient(transparent,#000 34%)}
+  .name{padding-bottom:max(300px,37vw)}
+}
+@media(max-width:900px){
+  .day,.day:nth-of-type(even){grid-template-columns:minmax(0,1fr)}
+  .day:nth-of-type(even) .shot{order:0}
+  .more dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:700px){
+  body{font-size:17px}
+  nav{font-size:17px}
+  .wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .wall .shot,.wall .shot:nth-child(-n+2){grid-column:span 1}
+  .files .btn{font-size:20px;padding-inline:18px}
+}
+@media(max-width:480px){.more dl{grid-template-columns:minmax(0,1fr);gap:22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shot img{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img src="page/hero.jpg" alt="Трое друзей и собака у ночного костра" data-en-alt="Three friends and a dog by a campfire at night">
+  <nav>
+    <a href="#film" data-en="Trailer">Ролик</a>
+    <a href="#game" data-en="The game">Об игре</a>
+    <a href="#shots" data-en="Screenshots">Скриншоты</a>
+    <a href="#download" data-en="Download">Скачать</a>
+    <button id="lang" type="button" lang="en" aria-label="Switch to English">EN</button>
+  </nav>
+  <div class="name">
+    <h1><img src="page/logo.png" width="1400" height="178" alt="Wild Camp"><span data-en="The last days">Последние дни</span></h1>
+    <p data-en="Co-op forest survival for 1 to 8 players. Build a camp, search abandoned places and stay close to the fire when night falls.">Кооперативное выживание в лесу, до 8&nbsp;игроков. Стройте лагерь, обыскивайте брошенные места и держитесь у костра, когда приходит ночь.</p>
+    <div class="go">
+      <a class="btn" data-file href="../release/WildCamp-1.11.0-Setup.exe" download data-en="Download for Windows, 36 MB">Скачать для Windows, 36 МБ</a>
+      <a class="btn quiet" id="watch" href="#film" data-en="Watch the trailer">Смотреть ролик</a>
+    </div>
+  </div>
+</header>
+<div class="grass" aria-hidden="true"></div>
+
+<main>
+<section class="band film" id="film">
+  <div class="in">
+    <h2 data-en="69 seconds in the forest">69 секунд в лесу</h2>
+    <video id="video" controls playsinline preload="none" poster="page/poster.jpg" src="WildCamp-trailer-720p.mp4"></video>
+  </div>
+</section>
+
+<div id="game">
+  <section class="day noon">
+    <button class="shot" type="button" data-shot="02-camp" aria-label="Открыть скриншот" data-en-label="Open the screenshot"><img src="page/02-camp.jpg" width="1280" height="720" alt="Деревянный дом у озера, костёр и трое игроков" data-en-alt="A wooden house by a lake, a campfire and three players"></button>
+    <div class="text"><span class="clock">14:00</span>
+      <h2 data-en="Build a camp while it is light">Пока светло, стройте лагерь</h2>
+      <p data-en="Fell trees, mine stone and put up a house piece by piece: floor, walls, windows, roof. Then come the workbench, the forge, the garden and chests for everything you find.">Рубите деревья, добывайте камень и собирайте дом по частям: пол, стены, окна, крыша. Потом появятся верстак, кузница, огород и сундуки для всего, что вы найдёте.</p></div>
+  </section>
+  <section class="day dusk">
+    <button class="shot" type="button" data-shot="08-hospital" aria-label="Открыть скриншот" data-en-label="Open the screenshot"><img src="page/08-hospital.jpg" loading="lazy" width="1280" height="720" alt="Двое с фонариками у входа в заброшенную больницу под дождём" data-en-alt="Two players with flashlights at the door of an abandoned hospital in the rain"></button>
+    <div class="text"><span class="clock">19:24</span>
+      <h2 data-en="Go where nobody lives any more">Идите туда, где никого не осталось</h2>
+      <p data-en="Villages, a hospital, a factory, a mine and the Granite bunker hold food, blueprints and the papers of Doctor Lebedev. Every new world has its own map, and the loot differs each time.">В деревнях, больнице, на заводе, в руднике и бункере «Гранит» лежат еда, чертежи и бумаги доктора Лебедева. В каждом новом мире своя карта, а добыча каждый раз другая.</p></div>
+  </section>
+  <section class="day night">
+    <button class="shot" type="button" data-shot="05-infected" aria-label="Открыть скриншот" data-en-label="Open the screenshot"><img src="page/05-infected.jpg" loading="lazy" width="1280" height="720" alt="Бой с заражёнными ночью, вид из глаз" data-en-alt="Fighting the infected at night, first-person view"></button>
+    <div class="text"><span class="clock">22:00</span>
+      <h2 data-en="At night they come to you">Ночью они приходят сами</h2>
+      <p data-en="The infected follow noise, and on red nights they march straight to your camp. You have 25 firearms, bows, crossbows, traps and friends who will help you up when you fall.">Заражённые идут на шум, а в красные ночи направляются прямо к лагерю. У вас есть 25 видов огнестрельного оружия, луки, арбалеты, капканы и друзья, которые поднимут, если вы упадёте.</p></div>
+  </section>
+  <section class="day dawn">
+    <button class="shot" type="button" data-shot="06-forest-master" aria-label="Открыть скриншот" data-en-label="Open the screenshot"><img src="page/06-forest-master.jpg" loading="lazy" width="1280" height="720" alt="Трое игроков против огромного Хозяина леса с рогами" data-en-alt="Three players against the huge antlered Forest Lord"></button>
+    <div class="text"><span class="clock">06:30</span>
+      <h2 data-en="Hold on until the helicopter">Дождитесь вертолёта</h2>
+      <p data-en="Take the radio core from the Forest Lord, build a radio tower and call for help. After one last night you can fly away, or stay and keep playing in the same world.">Отберите у Хозяина леса сердце рации, постройте радиовышку и вызовите помощь. После последней ночи можно улететь, а можно остаться и играть в том же мире дальше.</p></div>
+  </section>
+</div>
+
+<section class="band" id="shots">
+  <div class="in">
+    <h2 data-en="Screenshots from the game">Скриншоты из игры</h2>
+    <div class="wall" id="wall">
+      <button class="shot" type="button" data-shot="03-night-fight" aria-label="Открыть скриншот" data-en-label="Open the screenshot"><img src="page/03-night-fight.jpg" loading="lazy" width="1280" height="720" alt="Трое отбиваются от заражённых у костра" data-en-alt="Three players fend off the infected by a fire"></button>
+      <button class="shot" type="button" data-shot="04-boat" aria-label="Открыть скриншот" data-en-label="Open the screenshot"><img src="page/04-boat.jpg" loading="lazy" width="1280" height="720" alt="Трое в лодке на закате" data-en-alt="Three players in a boat at sunset"></button>
+      <button class="shot" type="button" data-shot="07-village" aria-label="Открыть скриншот" data-en-label="Open the screenshot"><img src="page/07-village.jpg" loading="lazy" width="1280" height="720" alt="Заброшенная деревня" data-en-alt="An abandoned village"></button>
+      <button class="shot" type="button" data-shot="09-hunting" aria-label="Открыть скриншот" data-en-label="Open the screenshot"><img src="page/09-hunting.jpg" loading="lazy" width="1280" height="720" alt="Охота на оленей с винтовкой" data-en-alt="Hunting deer with a rifle"></button>
+      <button class="shot" type="button" data-shot="10-rescue" aria-label="Открыть скриншот" data-en-label="Open the screenshot"><img src="page/10-rescue.jpg" loading="lazy" width="1280" height="720" alt="Спасательный вертолёт над лагерем" data-en-alt="A rescue helicopter above the camp"></button>
+      <button class="shot" type="button" data-shot="11-crafting" aria-label="Открыть скриншот" data-en-label="Open the screenshot"><img src="page/11-crafting.jpg" loading="lazy" width="1280" height="720" alt="Окно крафта на большом верстаке" data-en-alt="The crafting window of the large workbench"></button>
+      <button class="shot" type="button" data-shot="12-loot" aria-label="Открыть скриншот" data-en-label="Open the screenshot"><img src="page/12-loot.jpg" loading="lazy" width="1280" height="720" alt="Рюкзак и найденный шкафчик с добычей" data-en-alt="The backpack and a locker full of loot"></button>
+      <button class="shot" type="button" data-shot="01-campfire" aria-label="Открыть скриншот" data-en-label="Open the screenshot"><img src="page/01-campfire.jpg" loading="lazy" width="1280" height="720" alt="Вечер у костра с собакой" data-en-alt="An evening by the fire with the dog"></button>
+    </div>
+  </div>
+</section>
+
+<section class="band more">
+  <div class="in">
+    <h2 data-en="There is time for quiet things, too">Есть время и для спокойных дел</h2>
+    <dl>
+      <div><dt data-en="A dog">Собака</dt><dd data-en="A stray lives near the forest cabin. Feed it meat three times and it will follow you.">У лесной хижины живёт бродячий пёс. Накормите его мясом три раза, и он пойдёт за вами.</dd></div>
+      <div><dt data-en="A boat and fishing">Лодка и рыбалка</dt><dd data-en="The boat seats four, and fish bite faster from it.">В лодке четыре места, и с неё рыба клюёт быстрее.</dd></div>
+      <div><dt data-en="A garden">Огород</dt><dd data-en="Find seeds, water the beds and pick your own vegetables.">Находите семена, поливайте грядки и собирайте урожай.</dd></div>
+      <div><dt data-en="Tasks and skills">Задания и навыки</dt><dd data-en="Three shared tasks are always waiting, and skills grow from whatever you do.">Всегда ждут три общих дела, а навыки растут от того, чем вы заняты.</dd></div>
+      <div><dt data-en="Squads">Отряды</dt><dd data-en="Four colours and combat between players, if the host switches it on.">Четыре цвета и бой между игроками, если хост его включит.</dd></div>
+      <div><dt data-en="Console">Консоль</dt><dd data-en="Commands for those who would rather just play around: things, flying, weather, monsters.">Команды для тех, кто хочет просто подурачиться: вещи, полёт, погода, монстры.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band paper" id="download">
+  <div class="in two">
+    <div>
+      <h2 data-en="Download version 1.11.0">Скачать версию 1.11.0</h2>
+      <div class="files">
+        <a class="btn" data-file href="../release/WildCamp-1.11.0-Setup.exe" download><span data-en="Installer">Установщик</span><small data-en="EXE, 36 MB">EXE, 36 МБ</small></a>
+        <a class="btn zip" data-file href="../release/WildCamp-1.11.0-Windows.zip" download><span data-en="Without installing">Без установки</span><small data-en="ZIP, 47 MB">ZIP, 47 МБ</small></a>
+      </div>
+      <p data-en="For Windows 10 or 11 (64-bit), about 120 MB on the disk. English and Russian. For slower computers there is a low graphics setting.">Для Windows 10 или 11 (64-бит), около 120 МБ на диске. Русский и английский языки. Для слабых компьютеров есть низкое качество графики.</p>
+      <h3 data-en="If Windows shows a blue window">Если Windows покажет синее окно</h3>
+      <p data-en="The game has no paid digital signature, so Windows may warn that it does not know the program. Choose “More info”, then “Run anyway”.">У игры нет платной цифровой подписи, поэтому Windows может предупредить, что не знает эту программу. Нажмите «Подробнее», затем «Выполнить в любом случае».</p>
+      <h3 data-en="If you chose the ZIP">Если вы выбрали ZIP</h3>
+      <p data-en="Unpack the whole archive into an ordinary folder and start WildCamp.exe. The game does not run from inside the archive.">Распакуйте архив целиком в обычную папку и запустите WildCamp.exe. Прямо из архива игра не запустится.</p>
+      <details>
+        <summary data-en="Checksums (SHA-256)">Контрольные суммы (SHA-256)</summary>
+        <p>Setup.exe<br><code>49b672d68f31b57a22c6b87a590d5d3a98c59bc43ceb0403cd0926c1c255b0ef</code></p>
+        <p>Windows.zip<br><code>33474fb26c0d2676e17f80b74142da59b3d9dd1348b6ad4be80bf0db3c8f536f</code></p>
+      </details>
+    </div>
+    <div>
+      <h2 data-en="How to play with friends">Как играть с друзьями</h2>
+      <ol class="steps">
+        <li data-en="Everyone downloads the same version of the game.">Все скачивают одну и ту же версию игры.</li>
+        <li><span data-en="Everyone installs the free">Все ставят бесплатную программу</span> <a href="https://www.radmin-vpn.com" rel="noopener" target="_blank">Radmin VPN</a> <span data-en="and joins one network in it. On the same home network you can skip this.">и входят в ней в одну сеть. В одной домашней сети это не нужно.</span></li>
+        <li data-en="One of you chooses “Host a game for friends” and sends the others their address from Radmin VPN. It starts with&nbsp;26.">Один нажимает «Создать игру для друзей» и отправляет остальным свой адрес из Radmin VPN. Он начинается на&nbsp;26.</li>
+        <li data-en="The others choose “Join a friend” and enter that address.">Остальные нажимают «Подключиться к другу» и вводят этот адрес.</li>
+      </ol>
+      <p data-en="The world is kept on the host's computer, so the others can play in it only while the host is in the game. You can also play alone, without any network.">Мир хранится на компьютере того, кто создал игру, поэтому остальные играют в нём, только пока хост в игре. Играть можно и в одиночку, без сети.</p>
+      <h3 data-en="Main keys">Главные клавиши</h3>
+      <dl class="keys">
+        <div><dt>W A S D</dt><dd data-en="walk">идти</dd></div>
+        <div><dt>Shift</dt><dd data-en="run">бежать</dd></div>
+        <div><dt>E</dt><dd data-en="pick up, open">собрать, открыть</dd></div>
+        <div><dt>Tab</dt><dd data-en="backpack">рюкзак</dd></div>
+        <div><dt>C</dt><dd data-en="crafting">крафт</dd></div>
+        <div><dt>B</dt><dd data-en="blueprints">чертежи</dd></div>
+        <div><dt>M</dt><dd data-en="map">карта</dd></div>
+        <div><dt>V</dt><dd data-en="first-person view">вид из глаз</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="in">
+  <img src="page/logo.png" width="1400" height="178" alt="Wild Camp">
+  <p data-en="Version 1.11.0. Fonts: Oswald, Roboto Condensed, Rubik Dirt, Neucha (SIL Open Font License).">Версия 1.11.0. Шрифты: Oswald, Roboto Condensed, Rubik Dirt, Neucha (SIL Open Font License).</p>
+</div></footer>
+
+<dialog id="big" aria-label="Скриншот" data-en-label="Screenshot">
+  <img id="full" alt="">
+  <div>
+    <button id="prev" type="button" aria-label="Предыдущий" data-en-label="Previous">←</button>
+    <span id="count"></span>
+    <button id="next" type="button" aria-label="Следующий" data-en-label="Next">→</button>
+    <button id="close" type="button" data-en="Close">Закрыть</button>
+  </div>
+</dialog>
+
+<script>
+{
+  const $ = id => document.getElementById(id), root = document.documentElement;
+
+  // The game is downloaded from the release of the same repository.
+  const repo = '';           // for a site on its own domain: 'name/repository'
+  const tag = 'v1.11.0';
+  const host = location.hostname, part = location.pathname.split('/')[1];
+  const from = repo || (host.endsWith('.github.io') ? host.split('.')[0] + '/' + (part && !part.includes('.') ? part : host) : '');
+  if (from) for (const a of document.querySelectorAll('[data-file]'))
+    a.href = `https://github.com/${from}/releases/download/${tag}/${a.getAttribute('href').split('/').pop()}`;
+
+  // Two languages. What is written in the page is Russian, the English is in data-en.
+  const parts = [['[data-en]', 'en', e => e.textContent, (e, t) => e.textContent = t],
+                 ['[data-en-alt]', 'enAlt', e => e.alt, (e, t) => e.alt = t],
+                 ['[data-en-label]', 'enLabel', e => e.getAttribute('aria-label'), (e, t) => e.setAttribute('aria-label', t)]]
+    .flatMap(([pick, key, get, set]) => [...document.querySelectorAll(pick)].map(e => ({ set: t => set(e, t), ru: get(e), en: e.dataset[key] })));
+  const speak = to => {
+    for (const p of parts) p.set(p[to]);
+    root.lang = to;
+    document.title = to === 'en' ? 'Wild Camp: The Last Days' : 'Wild Camp: последние дни';
+    $('lang').textContent = to === 'en' ? 'RU' : 'EN';
+    $('lang').lang = to === 'en' ? 'ru' : 'en';
+    $('lang').setAttribute('aria-label', to === 'en' ? 'Переключить на русский' : 'Switch to English');
+  };
+  let saved = null;
+  try { saved = localStorage.getItem('lang'); } catch { }
+  const first = saved || (/^(ru|uk|be|kk|ky|uz|tg|hy|az)/i.test(navigator.language) ? 'ru' : 'en');
+  if (first === 'en') speak('en');
+  $('lang').onclick = () => {
+    const to = root.lang === 'en' ? 'ru' : 'en';
+    speak(to);
+    try { localStorage.setItem('lang', to); } catch { }
+  };
+
+  // The button at the top goes to the film and starts it.
+  $('watch').addEventListener('click', () => $('video').play().catch(() => { }));
+
+  // Pictures in full size, in the order of the page.
+  const shots = [...document.querySelectorAll('[data-shot]')];
+  let now = 0;
+  const show = i => {
+    now = (i + shots.length) % shots.length;
+    $('full').src = 'screenshots/' + shots[now].dataset.shot + '.jpg';
+    $('full').alt = shots[now].firstElementChild.alt;
+    $('count').textContent = `${now + 1} / ${shots.length}`;
+  };
+  shots.forEach((s, i) => s.onclick = () => { $('video').pause(); show(i); $('big').showModal(); });
+  $('prev').onclick = () => show(now - 1);
+  $('next').onclick = () => show(now + 1);
+  $('close').onclick = () => $('big').close();
+  $('full').onclick = () => show(now + 1);
+  $('big').addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') show(now - 1);
+    if (e.key === 'ArrowRight') show(now + 1);
+  });
+}
+</script>
+</body>
+</html>

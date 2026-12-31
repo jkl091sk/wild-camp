@@ -23,108 +23,232 @@
 <style>
 @font-face{font-family:Oswald;src:url(page/fonts/Oswald-Medium.ttf);font-weight:500;font-display:swap}
 @font-face{font-family:"Roboto Condensed";src:url(page/fonts/RobotoCondensed.ttf);font-weight:100 900;font-display:swap}
-:root{color-scheme:dark;--sky:#0b102e;--pine:#0f2a1c;--pine2:#173a28;--cream:#efe3c8;--soft:#c3cdb4;--fire:#f08a2c;--ink:#1d2417;--paper:#e9ddbf}
+:root{color-scheme:dark;--sky:#0b102e;--pine:#0f2a1c;--pine2:#15372a;--cream:#efe3c8;--soft:#c3cdb4;--fire:#f08a2c;--ink:#1d2417;--paper:#e9ddbf;--nav:64px;--out:cubic-bezier(.16,.9,.3,1);--os:Oswald,"Arial Narrow",Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--pine);color:var(--cream);font:400 18px/1.5 "Roboto Condensed","Arial Narrow",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0;padding:0}
 ul,ol{list-style:none}
 img,video{display:block;max-width:100%;height:auto}
-h2,h3,.btn,nav,.clock{font-family:Oswald,"Arial Narrow",Arial,sans-serif;font-weight:500}
-h2{font-size:clamp(32px,4.4vw,52px);line-height:1.1;text-wrap:balance}
+h2,h3,.btn,nav,.clock{font-family:var(--os);font-weight:500}
+h2{font-size:clamp(34px,4.6vw,58px);line-height:1.08;text-wrap:balance}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--fire);outline-offset:3px}
-.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+.band{padding:clamp(64px,9vw,136px) max(5vw,16px);position:relative}
 .in{max-width:1240px;margin-inline:auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:54px;padding:10px 26px;border:0;border-radius:4px;background:var(--fire);color:#23130a;font-size:20px;line-height:1.2;text-decoration:none;cursor:pointer}
-.btn:hover{background:#ffa44c}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:56px;padding:10px 28px;border:0;border-radius:4px;background:var(--fire);color:#23130a;font-size:20px;line-height:1.2;text-decoration:none;cursor:pointer;transition:transform .25s var(--out),background .25s,box-shadow .25s,color .25s}
+.btn::after{content:"";position:absolute;inset:0 auto 0 0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:translateX(-120%) skewX(-18deg)}
+.btn:hover{background:#ffa44c;transform:translateY(-3px);box-shadow:0 10px 26px rgba(240,138,44,.35)}
+.btn:hover::after{transform:translateX(330%) skewX(-18deg);transition:transform .7s}
+.btn:active{transform:translateY(0)}
 .btn.quiet{background:rgba(11,16,46,.72);color:var(--cream);box-shadow:inset 0 0 0 2px var(--cream)}
 .btn.quiet:hover{background:var(--cream);color:var(--sky)}
 
-/* the campfire */
-.hero{position:relative;background:var(--sky);min-height:min(100svh,62vw);display:flex;flex-direction:column;isolation:isolate}
-.hero>img{position:absolute;z-index:-1;inset:auto 0 0 0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
-nav{display:flex;gap:clamp(16px,2.6vw,36px);align-items:center;padding:14px max(5vw,16px);overflow-x:auto;font-size:18px}
-nav a{flex:none;text-decoration:none;padding:10px 0}
-nav a:hover{color:var(--fire)}
-#lang{margin-left:auto;flex:none;min-width:48px;min-height:44px;border:0;border-radius:4px;background:rgba(239,227,200,.14);color:var(--cream);font:inherit;cursor:pointer}
+/* menu */
+nav{position:fixed;z-index:20;inset:0 0 auto;height:var(--nav);display:flex;gap:clamp(14px,2.6vw,36px);align-items:center;padding:0 max(5vw,16px);overflow-x:auto;scrollbar-width:none;font-size:18px;transition:background .35s}
+nav.on{background:rgba(9,20,22,.93)}
+nav a{flex:none;position:relative;text-decoration:none;padding:10px 0;transition:color .2s}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:5px;height:3px;background:var(--fire);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s var(--out)}
+nav a:hover::after,nav a.here::after{transform:none}
+#lang{margin-left:auto;flex:none;min-width:48px;min-height:44px;border:0;border-radius:4px;background:rgba(239,227,200,.14);color:var(--cream);font:inherit;cursor:pointer;transition:background .2s,color .2s}
 #lang:hover{background:var(--cream);color:var(--sky)}
-.name{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(14px,2.4vw,36px) 16px 0}
-h1 img{width:min(760px,86vw);height:auto}
-h1 span{display:block;margin-top:14px;color:var(--fire);font:500 clamp(22px,2.4vw,32px)/1.1 Oswald,"Arial Narrow",sans-serif;letter-spacing:.12em;text-shadow:0 2px 6px var(--sky)}
-.name p{margin:16px 0 22px;font-size:clamp(18px,1.6vw,21px);max-width:34em;text-shadow:0 1px 5px var(--sky),0 0 14px var(--sky)}
-.go{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.grass{height:26px;margin-top:-26px;position:relative;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='27'%3E%3Cpath fill='%230f2a1c' d='M0 27V17l5 5 4-14 5 15 6-9 5 8 7-20 5 19 8-11 4 10 9-6 4 7 6-17 7 18 6-12 6 11 5-7 6 8 7-22 6 20 7-8 6 9 6-15 6 14 8-10 5 10 6-18 7 17 6-7 5 8 8-13 5 12 6-6 8 7v9z'/%3E%3C/svg%3E") repeat-x 0 100%}
+
+/* the campfire */
+.hero{position:relative;background:var(--sky);min-height:min(100svh,62vw);isolation:isolate;overflow:hidden;padding-top:var(--nav)}
+.scene{position:absolute;z-index:-1;inset:0;will-change:transform}
+.scene img{width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.scene canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.name{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(14px,2.4vw,36px) 16px 0;will-change:transform,opacity}
+h1 img{width:min(800px,88vw);height:auto;-webkit-mask:linear-gradient(100deg,#000 40%,transparent 60%) 0 0/260% 100%;mask:linear-gradient(100deg,#000 40%,transparent 60%) 0 0/260% 100%;animation:burn 1.7s ease-out both}
+@keyframes burn{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
+h1 span{display:block;margin-top:14px;color:var(--fire);font:500 clamp(22px,2.4vw,32px)/1.1 var(--os);letter-spacing:.12em;text-shadow:0 2px 6px var(--sky);animation:rise .9s .75s var(--out) both}
+.name p{margin:16px 0 22px;font-size:clamp(18px,1.6vw,21px);max-width:34em;text-shadow:0 1px 5px var(--sky),0 0 14px var(--sky);animation:rise .9s .95s var(--out) both}
+.go{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;animation:rise .9s 1.15s var(--out) both}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.grass{height:26px;margin-top:-26px;position:relative;z-index:1}
+.grass i{position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='27'%3E%3Cpath fill='%230f2a1c' d='M0 27V17l5 5 4-14 5 15 6-9 5 8 7-20 5 19 8-11 4 10 9-6 4 7 6-17 7 18 6-12 6 11 5-7 6 8 7-22 6 20 7-8 6 9 6-15 6 14 8-10 5 10 6-18 7 17 6-7 5 8 8-13 5 12 6-6 8 7v9z'/%3E%3C/svg%3E") repeat-x 0 100%;transform-origin:50% 100%;animation:sway 4.5s ease-in-out infinite alternate}
+.grass i+i{background-position-x:90px;animation-duration:3.1s;animation-direction:alternate-reverse}
+@keyframes sway{from{transform:skewX(-14deg)}to{transform:skewX(14deg)}}
+
+/* things that appear while scrolling; without the script they are simply there */
+.js .rv{opacity:0;transform:translateY(44px);transition:opacity .8s var(--d,0s),transform .9s var(--d,0s) var(--out)}
+.js .rv.in-view{opacity:1;transform:none}
 
 /* the film */
-.film video{width:100%;aspect-ratio:16/9;background:#000;border-radius:6px}
-.film h2{margin-bottom:24px}
+.film,.grass{overflow-x:clip}
+.film h2{margin-bottom:28px}
+.screen{position:relative;transform:scale(var(--s,1));transform-origin:50% 0}
+.screen::before{content:"";position:absolute;inset:-12% -10%;background:radial-gradient(closest-side,rgba(240,138,44,.34),transparent);animation:breathe 4s ease-in-out infinite alternate}
+@keyframes breathe{from{opacity:.45}to{opacity:1}}
+.film video{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:8px}
+#play{position:absolute;inset:0;width:100%;border:0;border-radius:8px;background:rgba(11,16,46,.18);cursor:pointer;display:none;place-items:center;transition:background .3s}
+.js #play{display:grid}.js #play[hidden]{display:none}
+#play:hover{background:rgba(11,16,46,0)}
+#play span{position:relative;top:26%;display:grid;place-items:center;width:clamp(68px,8vw,108px);aspect-ratio:1;border-radius:50%;background:var(--fire);transition:transform .35s var(--out)}
+#play:hover span{transform:scale(1.1)}
+#play span::before,#play span::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--fire);animation:ring 2.6s ease-out infinite}
+#play span::after{animation-delay:1.3s}
+@keyframes ring{from{transform:none;opacity:.9}to{transform:scale(1.9);opacity:0}}
+#play svg{width:42%;margin-left:8%;fill:#23130a}
 
-/* a day in the forest */
-.day{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
-.day:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.65fr)}
+/* a day in the forest: every part of the day slides over the one before */
+.day{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);position:sticky;top:var(--nav);min-height:max(560px,calc(100vh - var(--nav)));min-height:max(560px,calc(100svh - var(--nav)));overflow:hidden}
+.day:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
 .day:nth-of-type(even) .shot{order:2}
-.shot{padding:0;border:0;background:none;cursor:zoom-in;display:block;width:100%;overflow:hidden}
-.shot img{width:100%;height:100%;object-fit:cover;aspect-ratio:16/9;transition:transform .5s}
-.shot:hover img{transform:scale(1.025)}
-.day .text{padding:clamp(28px,3.4vw,60px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-.day h2{font-size:clamp(30px,3.1vw,46px)}
-.day p{margin-top:14px;max-width:30em}
-.clock{padding:3px 14px 5px;margin-bottom:18px;border:5px solid #22241f;border-radius:9px;background:#9aab7c;color:#1c2417;font-size:27px;line-height:1.2}
-.noon{background:#9fd0e4;color:#10281c}.dusk{background:#454f5b}.night{background:#111a3d}.dawn{background:#e9c2ae;color:#2b1a1c}
+.day::after{content:"";position:absolute;inset:0;background:#050b14;opacity:calc(var(--p,0)*.75);pointer-events:none}
+.shot{position:relative;padding:0;border:0;background:none;cursor:zoom-in;display:block;width:100%;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover;aspect-ratio:16/9;transition:transform .7s var(--out)}
+.day .shot img{position:absolute;inset:0;transform:scale(calc(1.12 - var(--e,1)*.12 + var(--p,0)*.06));transition:none}
 .shot:focus-visible{outline-offset:-4px}
+.day .text{position:relative;isolation:isolate;overflow:hidden;padding:clamp(28px,3.4vw,60px) clamp(24px,3.4vw,60px) 27vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.day h2{font-size:clamp(32px,3.5vw,54px)}
+.day p{margin-top:16px;max-width:30em;font-size:clamp(17px,1.4vw,20px)}
+.clock{padding:3px 16px 6px;margin-bottom:22px;border:6px solid #22241f;border-radius:10px;background:#9aab7c;color:#1c2417;font-size:36px;line-height:1.2;font-variant-numeric:tabular-nums}
+.art{position:absolute;z-index:-1;inset:0;overflow:hidden}
+.art svg{position:absolute;display:block}
+.noon .text{background:linear-gradient(#79c1e4,#d3ecf0 78%);color:#0c2418}
+.dusk .text{background:linear-gradient(#26313f,#56636c 80%)}
+.night .text{background:linear-gradient(#090e2b,#22335f 85%)}
+.dawn .text{background:linear-gradient(#f0a07f,#f8dcae 78%);color:#2b1713}
+.wood{left:-4%;bottom:0;width:108%;height:max(24vh,13.5vw,130px)}
+.noon .wood{color:#2f7d46}.dusk .wood{color:#24382f}.night .wood{color:#0d2a24}.dawn .wood{color:#3f6a45}
+.wood .far{opacity:.55}
+.wood g.pines>use{transform-box:fill-box;transform-origin:50% 100%;animation:lean 5s ease-in-out infinite alternate}
+.wood g.pines>use:nth-child(2n){animation-duration:6.4s;animation-direction:alternate-reverse}
+@keyframes lean{from{transform:rotate(-1deg)}to{transform:rotate(1.4deg)}}
+.sun{width:clamp(120px,13vw,210px);right:7%;top:6%}
+.sun .rays{transform-origin:50px 50px;animation:turn 60s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.dawn .sun{right:12%;top:auto;bottom:12vh;animation:sunrise 3s var(--out) both paused}
+.dawn.seen .sun{animation-play-state:running}
+@keyframes sunrise{from{transform:translateY(80%)}to{transform:none}}
+.cloud{width:clamp(110px,12vw,190px);left:0;animation:drift 46s linear infinite}
+@keyframes drift{from{transform:translateX(-200px)}to{transform:translateX(900px)}}
+.cloud.b{width:clamp(80px,8vw,130px);animation-duration:64s;animation-delay:-30s}
+.rain{position:absolute;inset:-220px -20px 0;opacity:.5;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='220' stroke='%23cfe0ea' stroke-width='1.6'%3E%3Cpath d='M20 10l-5 34M70 60l-5 34M120 20l-5 34M145 110l-5 34M40 130l-5 34M95 165l-5 34'/%3E%3C/svg%3E");animation:rain .62s linear infinite}
+.rain.b{opacity:.25;background-size:100px 138px;animation:rain2 .55s linear infinite}
+@keyframes rain{to{transform:translate(-32px,220px)}}
+@keyframes rain2{to{transform:translate(-20px,138px)}}
+.moon{width:clamp(74px,8vw,124px);right:9%;top:8%}
+.stars{inset:0;width:100%;height:70%;-webkit-mask:linear-gradient(#000 20%,rgba(0,0,0,.22) 32%,rgba(0,0,0,.22) 80%,#000);mask:linear-gradient(#000 20%,rgba(0,0,0,.22) 32%,rgba(0,0,0,.22) 80%,#000)}
+.stars path,.foot .st path{animation:twinkle 3s ease-in-out infinite alternate}
+.stars path:nth-child(2n),.foot .st path:nth-child(2n){animation-delay:-1.6s;animation-duration:2.2s}
+@keyframes twinkle{from{opacity:.2}to{opacity:1}}
+.eyes{animation:blink 5s infinite}
+.eyes:nth-child(2){animation-delay:-1.4s;animation-duration:6.5s}
+.eyes:nth-child(3){animation-delay:-3.1s;animation-duration:7.7s}
+@keyframes blink{0%,8%{opacity:0}14%,52%{opacity:1}54%{opacity:0}57%,90%{opacity:1}96%,100%{opacity:0}}
+.heli .rotor{transform-box:fill-box;transform-origin:50% 50%;animation:rotor .18s linear infinite}
+@keyframes rotor{0%{transform:scaleX(1)}50%{transform:scaleX(.12)}100%{transform:scaleX(1)}}
+.dawn .heli{width:clamp(90px,9vw,140px);left:0;top:9%;animation:fly 17s linear infinite}
+@keyframes fly{0%{transform:translate(-160px,30px) rotate(5deg)}50%{transform:translate(32vw,0) rotate(5deg)}100%{transform:translate(calc(100vw + 160px),40px) rotate(5deg)}}
 
 /* pictures */
-.wall{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:28px}
-.wall .shot{grid-column:span 2;border-radius:6px}
+#shots{z-index:1;background:var(--pine)}
+.wall{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:34px;perspective:1400px}
+.wall .shot{grid-column:span 2;border-radius:6px;transition:transform .35s var(--out),box-shadow .35s}
 .wall .shot:nth-child(-n+2){grid-column:span 3}
+.js .wall .shot{clip-path:polygon(50% 40%,58% 52%,46% 60%,40% 50%);opacity:0;transition:clip-path 1s var(--d,0s) var(--out),opacity .4s var(--d,0s),transform .35s var(--out)}
+.js .wall .shot.in-view{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);opacity:1}
+.wall .shot:hover{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.02);z-index:2}
+.wall .shot:hover img{transform:scale(1.07)}
+.wall .shot::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,236,200,.32),transparent 45%);opacity:0;transition:opacity .3s}
+.wall .shot:hover::after{opacity:1}
 
 /* what else */
-.more{background:var(--pine2)}
-.more dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px clamp(24px,4vw,64px);margin-top:34px}
-.more dt{font:500 24px/1.2 Oswald,"Arial Narrow",sans-serif}
+.more{background:var(--pine2);z-index:1}
+.more dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:52px clamp(24px,4vw,64px);margin-top:44px}
+.more .rv>svg{display:block;width:168px;height:118px;margin-bottom:16px;overflow:visible}
+.more dt{font:500 26px/1.2 var(--os)}
 .more dd{margin-top:6px;color:var(--soft)}
+.more g,.more path{transform-box:fill-box}
+.tail{transform-origin:100% 100%;animation:wag .32s ease-in-out infinite alternate}
+@keyframes wag{from{transform:rotate(-16deg)}to{transform:rotate(26deg)}}
+.boat{transform-origin:50% 100%;animation:bob 3s ease-in-out infinite alternate}
+@keyframes bob{from{transform:rotate(-4deg) translateY(2px)}to{transform:rotate(4deg) translateY(-3px)}}
+.wave{animation:wave 3s linear infinite}
+@keyframes wave{to{transform:translateX(-40px)}}
+.leaf{transform-origin:50% 100%;animation:grow 6s var(--out) infinite}
+.leaf.b{animation-delay:.35s}.leaf.c{animation-delay:.7s}
+@keyframes grow{0%{transform:scale(0)}22%,88%{transform:none}100%{transform:scale(0)}}
+.tick{stroke-dasharray:40;animation:tick 6s infinite}
+.tick.b{animation-delay:.6s}.tick.c{animation-delay:1.2s}
+@keyframes tick{0%{stroke-dashoffset:40}12%,85%{stroke-dashoffset:0;opacity:1}95%,100%{stroke-dashoffset:0;opacity:0}}
+.flag{transform-origin:0 50%;animation:flag 1.4s ease-in-out infinite alternate}
+.flag.b{animation-delay:-.6s}
+@keyframes flag{from{transform:skewY(-7deg) scaleX(1)}to{transform:skewY(8deg) scaleX(.92)}}
+.typed{animation:type 5s steps(13) infinite}
+@keyframes type{0%{clip-path:inset(0 100% 0 0)}45%,90%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 100% 0 0)}}
 
 /* the paper with the files */
-.paper{background:var(--paper);color:var(--ink)}
+.paper{background:var(--paper);color:var(--ink);z-index:1;padding-bottom:clamp(90px,11vw,170px)}
+.paper::before{content:"";position:absolute;left:0;right:0;top:-17px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='18'%3E%3Cpath fill='%23e9ddbf' d='M0 18V9l14-4 11 5 19-7 16 6 22-3 13 6 24-9 18 5 12-3 21 7 17-5 15 3 23-7 13 6 20-2 17 5 19-6 14 4 12-1v9z'/%3E%3C/svg%3E")}
 .paper :focus-visible{outline-color:#8a3d06}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,96px)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(44px,6vw,96px)}
+.paper h2{font-size:clamp(32px,3.9vw,50px)}
 .files{display:grid;gap:12px;margin:26px 0 20px}
-.files .btn{justify-content:space-between;min-height:72px;font-size:23px;text-align:left}
+.files .btn{justify-content:space-between;min-height:78px;font-size:24px;text-align:left}
 .files small{flex:none;font:500 17px "Roboto Condensed",Arial,sans-serif}
 .files .zip{background:var(--ink);color:var(--cream)}
-.files .zip:hover{background:#364229}
+.files .zip:hover{background:#364229;box-shadow:0 10px 26px rgba(29,36,23,.3)}
 .paper h3{font-size:25px;line-height:1.2;margin:30px 0 8px}
-.steps{counter-reset:n;margin-top:26px}
-.steps li{counter-increment:n;position:relative;padding:0 0 20px 54px}
-.steps li::before{content:counter(n);position:absolute;left:0;top:-1px;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--paper);font:500 19px/36px Oswald,Arial,sans-serif;text-align:center}
-.steps b,.paper p b{font-weight:700}
-.keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin-top:4px}
-.keys div{display:flex;gap:12px;align-items:baseline;padding:7px 0;border-top:1px solid rgba(29,36,23,.25)}
-.keys dt{flex:none;width:88px;font:500 17px/1.3 Oswald,Arial,sans-serif}
+.steps{counter-reset:n;margin-top:26px;position:relative}
+.steps::before{content:"";position:absolute;left:17px;top:18px;bottom:50px;border-left:2px dashed rgba(29,36,23,.45)}
+.steps li{counter-increment:n;position:relative;padding:0 0 22px 54px}
+.steps li::before{content:counter(n);position:absolute;left:0;top:-1px;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--paper);font:500 19px/36px var(--os);text-align:center}
 summary{cursor:pointer;padding:10px 0;min-height:44px}
 code{font:14px/1.5 Consolas,monospace;overflow-wrap:anywhere}
-footer{padding:34px max(5vw,16px) 44px;color:var(--soft);font-size:16px}
-footer .in{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}
-footer img{width:170px}
+.keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin-top:4px}
+.keys div{display:flex;gap:12px;align-items:center;padding:8px 0}
+.keys dt{flex:none;min-width:46px;padding:4px 10px 6px;border-radius:5px;background:#fbf4e0;box-shadow:0 3px 0 #a4936a;font:500 16px/1.3 var(--os);text-align:center;transition:transform .12s,box-shadow .12s}
+.keys div:hover dt,.keys dt.hit{transform:translateY(3px);box-shadow:0 0 0 #a4936a;background:var(--fire)}
+
+/* the last night */
+.foot{position:relative;margin-top:-60px;background:var(--sky);color:var(--soft);font-size:16px}
+.foot>svg{display:block;width:100%;height:clamp(300px,34vw,560px)}
+.foot .copter{animation:pass 24s linear infinite}
+@keyframes pass{from{transform:translate(-300px,130px)}50%{transform:translate(780px,95px)}to{transform:translate(1900px,140px)}}
+.foot .beam{transform-origin:62px 40px;animation:sweep 5s ease-in-out infinite alternate}
+@keyframes sweep{from{transform:rotate(-16deg)}to{transform:rotate(20deg)}}
+.flick{transform-box:fill-box;transform-origin:50% 100%;animation:flick .5s ease-in-out infinite alternate}
+.flick.b{animation-duration:.37s}
+@keyframes flick{from{transform:scale(1,.86) skewX(-5deg)}to{transform:scale(.92,1.14) skewX(6deg)}}
+.warm{animation:breathe 1.3s ease-in-out infinite alternate}
+.foot .in{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}
+.foot .end{background:#081710;padding:26px max(5vw,16px) 40px}
+.foot img{width:170px}
+#still{min-height:44px;padding:6px 16px;border:0;border-radius:4px;background:rgba(239,227,200,.14);color:var(--cream);font:500 16px var(--os);cursor:pointer}
+#still:hover{background:var(--cream);color:var(--sky)}
+#still span+span,.still #still span:first-child{display:none}.still #still span+span{display:inline}
+html:not(.js) #still{display:none}
 
 /* one picture, large */
-dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(6,10,20,.95);color:var(--cream)}
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(6,10,20,.96);color:var(--cream)}
 dialog[open]{display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr)}
 dialog img{width:100%;height:100%;object-fit:contain}
 dialog div{display:flex;gap:10px;align-items:center;justify-content:center;padding:10px 12px 14px}
-dialog button{min-width:52px;min-height:48px;padding:6px 16px;border:0;border-radius:4px;background:var(--cream);color:var(--ink);font:500 18px Oswald,Arial,sans-serif;cursor:pointer}
+dialog button{min-width:52px;min-height:48px;padding:6px 16px;border:0;border-radius:4px;background:var(--cream);color:var(--ink);font:500 18px var(--os);cursor:pointer;transition:background .2s}
 dialog button:hover{background:var(--fire)}
 #count{min-width:4.5em;text-align:center}
+::view-transition-group(pic){animation-duration:.45s;animation-timing-function:cubic-bezier(.16,.9,.3,1)}
 
 @media(max-width:1100px){
   .hero{min-height:0}
-  .hero>img{height:auto;aspect-ratio:16/9;min-height:400px;object-position:47% 100%;-webkit-mask:linear-gradient(transparent,#000 34%);mask:linear-gradient(transparent,#000 34%)}
+  .scene{inset:auto 0 0;height:max(400px,56.25vw);-webkit-mask:linear-gradient(transparent,#000 34%);mask:linear-gradient(transparent,#000 34%)}
+  .scene img{object-position:47% 100%}
   .name{padding-bottom:max(300px,37vw)}
 }
 @media(max-width:900px){
-  .day,.day:nth-of-type(even){grid-template-columns:minmax(0,1fr)}
+  .day,.day:nth-of-type(even){grid-template:auto minmax(0,1fr)/minmax(0,1fr)}
   .day:nth-of-type(even) .shot{order:0}
+  .day .shot{aspect-ratio:16/9;max-height:42vh}
+  .day .text{justify-content:flex-start;padding:24px max(5vw,16px) max(150px,34vw)}
+  .clock{font-size:28px;margin-bottom:14px;border-width:5px}
+  .wood{height:max(120px,34vw)}
+  .dawn .heli{top:56%}
+  .dawn .sun{bottom:50px}
+  .sun,.moon{right:5%;top:3%}
+  .sun{width:104px}.moon{width:74px}
   .more dl{grid-template-columns:repeat(2,minmax(0,1fr))}
   .two{grid-template-columns:minmax(0,1fr)}
 }
@@ -134,15 +258,35 @@ dialog button:hover{background:var(--fire)}
   .wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .wall .shot,.wall .shot:nth-child(-n+2){grid-column:span 1}
   .files .btn{font-size:20px;padding-inline:18px}
+  .more dl{gap:36px 20px}
+  .more .rv>svg{width:130px;height:92px}
 }
-@media(max-width:480px){.more dl{grid-template-columns:minmax(0,1fr);gap:22px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shot img{transition:none}}
+@media(max-height:640px){.day{position:relative;top:0}}
+.still{scroll-behavior:auto}
+.still *,.still *::before,.still *::after{animation:none!important;transition:none!important}
+.still .day{position:relative;top:0}
+.still .rain{transform:none}
+.still .cloud{transform:translateX(12vw)}.still .cloud.b{transform:translateX(3vw)}
+.still .dawn .heli{transform:translate(8vw,0)}.still .foot .copter{transform:translate(980px,95px)}
+#wake{display:none;margin-top:12px;min-height:44px;padding:6px 18px;border:0;border-radius:4px;background:rgba(11,16,46,.72);color:var(--cream);font:500 17px var(--os);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.js.still #wake{display:block}
+#wake:hover{color:var(--fire)}
 </style>
+<script>
+document.documentElement.classList.add('js');
+{ let s = null; try { s = localStorage.getItem('still'); } catch { }
+  if (s ? s === '1' : matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('still'); }
+</script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="pine" viewBox="0 0 60 100"><path fill="#3a2a1e" d="M26 84h8v16h-8z"/><path fill="currentColor" d="M30 0 46 32H14zM30 20 53 60H7zM30 44 60 88H0z"/><path fill="#000" opacity=".22" d="M30 0 46 32H33zM30 20 53 60H34zM30 44 60 88H35z"/></symbol>
+<symbol id="cloud" viewBox="0 0 120 50"><path fill="currentColor" d="M8 40 0 30l12-12 16 2L42 4l22-2 14 12 18-2 16 12 8 14-12 8z"/><path fill="#1d3550" opacity=".16" d="M8 40 30 30l34 4 30-8 26 12-12 8z"/></symbol>
+<symbol id="heli" viewBox="0 0 140 70"><path fill="#c9402c" d="M4 22 60 26l6-8h34l24 16-4 14H62L54 34 6 27z"/><path fill="#8f2618" d="M54 34l66 14H62z"/><path fill="#bfe3ee" d="M92 21h8l20 13H92z"/><path fill="#efe3c8" d="M62 24h22v11H62z"/><path fill="#c9402c" d="M0 10h8l4 14-8 2z"/><path stroke="#2b2b2b" stroke-width="3" fill="none" d="M84 18v-8M58 58h64M72 48v10M108 48v10"/></symbol>
+</defs></svg>
 
 <header class="hero">
-  <img src="page/hero.jpg" alt="Трое друзей и собака у ночного костра" data-en-alt="Three friends and a dog by a campfire at night">
+  <div class="scene"><img src="page/hero.jpg" alt="Трое друзей и собака у ночного костра" data-en-alt="Three friends and a dog by a campfire at night"><canvas aria-hidden="true"></canvas></div>
   <nav>
     <a href="#film" data-en="Trailer">Ролик</a>
     <a href="#game" data-en="The game">Об игре</a>
@@ -157,40 +301,42 @@ dialog button:hover{background:var(--fire)}
       <a class="btn" data-file href="../release/WildCamp-1.11.0-Setup.exe" download data-en="Download for Windows, 36 MB">Скачать для Windows, 36 МБ</a>
       <a class="btn quiet" id="watch" href="#film" data-en="Watch the trailer">Смотреть ролик</a>
     </div>
+    <button id="wake" type="button" data-en="Turn animation on">Включить анимацию</button>
   </div>
 </header>
-<div class="grass" aria-hidden="true"></div>
+<div class="grass" aria-hidden="true"><i></i><i></i></div>
 
 <main>
 <section class="band film" id="film">
   <div class="in">
-    <h2 data-en="69 seconds in the forest">69 секунд в лесу</h2>
-    <video id="video" controls playsinline preload="none" poster="page/poster.jpg" src="WildCamp-trailer-720p.mp4"></video>
+    <h2 class="rv" data-en="69 seconds in the forest">69 секунд в лесу</h2>
+    <div class="screen"><video id="video" controls playsinline preload="none" poster="page/poster.jpg" src="WildCamp-trailer-720p.mp4"></video>
+      <button id="play" type="button" aria-label="Смотреть ролик" data-en-label="Watch the trailer"><span><svg viewBox="0 0 10 12"><path d="M0 0 10 6 0 12z"/></svg></span></button></div>
   </div>
 </section>
 
 <div id="game">
   <section class="day noon">
     <button class="shot" type="button" data-shot="02-camp" aria-label="Открыть скриншот" data-en-label="Open the screenshot"><img src="page/02-camp.jpg" width="1280" height="720" alt="Деревянный дом у озера, костёр и трое игроков" data-en-alt="A wooden house by a lake, a campfire and three players"></button>
-    <div class="text"><span class="clock">14:00</span>
+    <div class="text"><div class="art" aria-hidden="true"><svg class="sun" viewBox="0 0 100 100"><g class="rays" fill="#ffd75e"><path d="M46 14h8L50 0z" transform="rotate(0 50 50)"/><path d="M46 14h8L50 0z" transform="rotate(30 50 50)"/><path d="M46 14h8L50 0z" transform="rotate(60 50 50)"/><path d="M46 14h8L50 0z" transform="rotate(90 50 50)"/><path d="M46 14h8L50 0z" transform="rotate(120 50 50)"/><path d="M46 14h8L50 0z" transform="rotate(150 50 50)"/><path d="M46 14h8L50 0z" transform="rotate(180 50 50)"/><path d="M46 14h8L50 0z" transform="rotate(210 50 50)"/><path d="M46 14h8L50 0z" transform="rotate(240 50 50)"/><path d="M46 14h8L50 0z" transform="rotate(270 50 50)"/><path d="M46 14h8L50 0z" transform="rotate(300 50 50)"/><path d="M46 14h8L50 0z" transform="rotate(330 50 50)"/></g><path fill="#ffc53a" d="M50 20 71 29 80 50 71 71 50 80 29 71 20 50 29 29z"/><path fill="#ffdc72" d="M50 20 71 29 80 50 50 50zM50 50 80 50 71 71 50 80z"/></svg><svg class="cloud" style="top:9%;color:#fff" viewBox="0 0 120 50"><use href="#cloud"/></svg><svg class="cloud b" style="top:24%;color:#f2fbff" viewBox="0 0 120 50"><use href="#cloud"/></svg><svg class="wood" viewBox="0 0 700 220" preserveAspectRatio="xMidYMax slice"><g class="far"><path fill="currentColor" d="M0 220v-70l120-30 150 26 160-40 130 34 140-24v104z"/><use href="#pine" x="-19" y="91" width="35" height="59"/><use href="#pine" x="35" y="77" width="44" height="73"/><use href="#pine" x="109" y="54" width="58" height="96"/><use href="#pine" x="185" y="68" width="49" height="82"/><use href="#pine" x="250" y="70" width="48" height="80"/><use href="#pine" x="335" y="81" width="41" height="69"/><use href="#pine" x="397" y="85" width="39" height="65"/><use href="#pine" x="474" y="65" width="51" height="85"/><use href="#pine" x="526" y="74" width="45" height="76"/><use href="#pine" x="616" y="82" width="41" height="68"/><use href="#pine" x="676" y="65" width="51" height="85"/></g><g class="pines"><use href="#pine" x="-58" y="68" width="88" height="146"/><use href="#pine" x="92" y="82" width="79" height="132"/><use href="#pine" x="185" y="105" width="65" height="109"/><use href="#pine" x="315" y="60" width="92" height="154"/><use href="#pine" x="428" y="105" width="65" height="109"/><use href="#pine" x="531" y="35" width="107" height="179"/><use href="#pine" x="671" y="98" width="69" height="116"/></g><path fill="currentColor" d="M0 220v-14l160-8 210 9 180-10 150 8v15z"/></svg></div><span class="clock">14:00</span>
       <h2 data-en="Build a camp while it is light">Пока светло, стройте лагерь</h2>
       <p data-en="Fell trees, mine stone and put up a house piece by piece: floor, walls, windows, roof. Then come the workbench, the forge, the garden and chests for everything you find.">Рубите деревья, добывайте камень и собирайте дом по частям: пол, стены, окна, крыша. Потом появятся верстак, кузница, огород и сундуки для всего, что вы найдёте.</p></div>
   </section>
   <section class="day dusk">
     <button class="shot" type="button" data-shot="08-hospital" aria-label="Открыть скриншот" data-en-label="Open the screenshot"><img src="page/08-hospital.jpg" loading="lazy" width="1280" height="720" alt="Двое с фонариками у входа в заброшенную больницу под дождём" data-en-alt="Two players with flashlights at the door of an abandoned hospital in the rain"></button>
-    <div class="text"><span class="clock">19:24</span>
+    <div class="text"><div class="art" aria-hidden="true"><svg class="cloud" style="top:3%;color:#1b2530" viewBox="0 0 120 50"><use href="#cloud"/></svg><svg class="cloud b" style="top:12%;color:#334150" viewBox="0 0 120 50"><use href="#cloud"/></svg><svg class="wood" viewBox="0 0 700 220" preserveAspectRatio="xMidYMax slice"><g class="far"><path fill="currentColor" d="M0 220v-70l120-30 150 26 160-40 130 34 140-24v104z"/><use href="#pine" x="-35" y="49" width="60" height="101"/><use href="#pine" x="27" y="52" width="59" height="98"/><use href="#pine" x="122" y="60" width="54" height="90"/><use href="#pine" x="174" y="50" width="60" height="100"/><use href="#pine" x="269" y="84" width="40" height="66"/><use href="#pine" x="326" y="50" width="60" height="100"/><use href="#pine" x="398" y="48" width="61" height="102"/><use href="#pine" x="460" y="72" width="47" height="78"/><use href="#pine" x="521" y="64" width="51" height="86"/><use href="#pine" x="609" y="50" width="60" height="100"/><use href="#pine" x="688" y="76" width="45" height="74"/></g><g class="pines"><use href="#pine" x="-24" y="106" width="65" height="108"/><use href="#pine" x="64" y="30" width="110" height="184"/><use href="#pine" x="185" y="52" width="97" height="162"/><use href="#pine" x="294" y="38" width="105" height="176"/><use href="#pine" x="438" y="32" width="109" height="182"/><use href="#pine" x="557" y="72" width="85" height="142"/><use href="#pine" x="641" y="66" width="89" height="148"/></g><path fill="currentColor" d="M0 220v-14l160-8 210 9 180-10 150 8v15z"/></svg><div class="rain"></div><div class="rain b"></div></div><span class="clock">19:24</span>
       <h2 data-en="Go where nobody lives any more">Идите туда, где никого не осталось</h2>
       <p data-en="Villages, a hospital, a factory, a mine and the Granite bunker hold food, blueprints and the papers of Doctor Lebedev. Every new world has its own map, and the loot differs each time.">В деревнях, больнице, на заводе, в руднике и бункере «Гранит» лежат еда, чертежи и бумаги доктора Лебедева. В каждом новом мире своя карта, а добыча каждый раз другая.</p></div>
   </section>
   <section class="day night">
     <button class="shot" type="button" data-shot="05-infected" aria-label="Открыть скриншот" data-en-label="Open the screenshot"><img src="page/05-infected.jpg" loading="lazy" width="1280" height="720" alt="Бой с заражёнными ночью, вид из глаз" data-en-alt="Fighting the infected at night, first-person view"></button>
-    <div class="text"><span class="clock">22:00</span>
+    <div class="text"><div class="art" aria-hidden="true"><svg class="stars" viewBox="0 0 500 500" preserveAspectRatio="xMidYMid slice" fill="#fff6df"><path d="M24 29.6l2.04 3.4-2.04 3.4-2.04-3.4z"/><path d="M54 171.2l1.68 2.8-1.68 2.8-1.68-2.8z"/><path d="M188 229.2l1.08 1.8-1.08 1.8-1.08-1.8z"/><path d="M190 87.1l1.74 2.9-1.74 2.9-1.74-2.9z"/><path d="M275 443.2l1.08 1.8-1.08 1.8-1.08-1.8z"/><path d="M490 473.7l1.9799999999999998 3.3-1.9799999999999998 3.3-1.9799999999999998-3.3z"/><path d="M283 178.5l2.1 3.5-2.1 3.5-2.1-3.5z"/><path d="M323 242.7l1.38 2.3-1.38 2.3-1.38-2.3z"/><path d="M266 125.3l2.22 3.7-2.22 3.7-2.22-3.7z"/><path d="M285 436.1l1.14 1.9-1.14 1.9-1.14-1.9z"/><path d="M80 458.9l1.8599999999999999 3.1-1.8599999999999999 3.1-1.8599999999999999-3.1z"/><path d="M144 395.6l1.44 2.4-1.44 2.4-1.44-2.4z"/><path d="M439 233.3l1.62 2.7-1.62 2.7-1.62-2.7z"/><path d="M116 51.6l2.04 3.4-2.04 3.4-2.04-3.4z"/><path d="M437 128.7l1.9799999999999998 3.3-1.9799999999999998 3.3-1.9799999999999998-3.3z"/><path d="M170 412.4l1.56 2.6-1.56 2.6-1.56-2.6z"/><path d="M0 16.3l1.02 1.7-1.02 1.7-1.02-1.7z"/><path d="M279 144.6l2.04 3.4-2.04 3.4-2.04-3.4z"/><path d="M158 306.2l2.28 3.8-2.28 3.8-2.28-3.8z"/><path d="M246 363l1.2 2-1.2 2-1.2-2z"/><path d="M327 239.9l1.26 2.1-1.26 2.1-1.26-2.1z"/><path d="M132 240l1.7999999999999998 3-1.7999999999999998 3-1.7999999999999998-3z"/><path d="M230 147.3l1.62 2.7-1.62 2.7-1.62-2.7z"/><path d="M255 61l1.7999999999999998 3-1.7999999999999998 3-1.7999999999999998-3z"/><path d="M408 239.2l1.68 2.8-1.68 2.8-1.68-2.8z"/><path d="M107 370.6l1.44 2.4-1.44 2.4-1.44-2.4z"/><path d="M52 275.6l1.44 2.4-1.44 2.4-1.44-2.4z"/><path d="M99 246.4l2.16 3.6-2.16 3.6-2.16-3.6z"/><path d="M197 81.6l2.04 3.4-2.04 3.4-2.04-3.4z"/><path d="M417 348.9l1.26 2.1-1.26 2.1-1.26-2.1z"/><path d="M141 116.7l1.38 2.3-1.38 2.3-1.38-2.3z"/><path d="M459 331.2l1.68 2.8-1.68 2.8-1.68-2.8z"/><path d="M211 247.4l1.56 2.6-1.56 2.6-1.56-2.6z"/><path d="M371 11.7l1.9799999999999998 3.3-1.9799999999999998 3.3-1.9799999999999998-3.3z"/></svg><svg class="moon" viewBox="0 0 100 100"><path fill="#f1ead2" d="M50 8 80 20 92 50 80 80 50 92 20 80 8 50 20 20z"/><path fill="#d3ccb2" d="M80 20 92 50 80 80 50 92 62 62 70 40zM30 34l12-4 6 9-8 8-11-3zM38 64l9 2 1 9-8 2-5-6z"/></svg><svg class="wood" viewBox="0 0 700 220" preserveAspectRatio="xMidYMax slice"><g class="far"><path fill="currentColor" d="M0 220v-70l120-30 150 26 160-40 130 34 140-24v104z"/><use href="#pine" x="-41" y="57" width="56" height="93"/><use href="#pine" x="42" y="57" width="56" height="93"/><use href="#pine" x="101" y="64" width="51" height="86"/><use href="#pine" x="195" y="54" width="57" height="96"/><use href="#pine" x="244" y="52" width="59" height="98"/><use href="#pine" x="326" y="84" width="40" height="66"/><use href="#pine" x="410" y="70" width="48" height="80"/><use href="#pine" x="462" y="58" width="55" height="92"/><use href="#pine" x="542" y="83" width="40" height="67"/><use href="#pine" x="618" y="65" width="51" height="85"/><use href="#pine" x="667" y="77" width="44" height="73"/></g><g><g class="eyes" fill="#ff3a24"><path d="M118 168l7 2-1.5 4-5-2zM137 168l-7 2 1.5 4 5-2z"/></g><g class="eyes" fill="#ff3a24"><path d="M334 176l8.75 2.5-1.875 5-6.25-2.5zM357.75 176l-8.75 2.5 1.875 5 6.25-2.5z"/></g><g class="eyes" fill="#ff3a24"><path d="M545 166l6.3 1.8-1.35 3.6-4.5-1.8zM562.1 166l-6.3 1.8 1.35 3.6 4.5-1.8z"/></g></g><g class="pines"><use href="#pine" x="-20" y="69" width="87" height="145"/><use href="#pine" x="42" y="40" width="105" height="174"/><use href="#pine" x="199" y="60" width="92" height="154"/><use href="#pine" x="297" y="38" width="106" height="176"/><use href="#pine" x="409" y="77" width="82" height="137"/><use href="#pine" x="537" y="34" width="108" height="180"/><use href="#pine" x="667" y="95" width="71" height="119"/></g><path fill="currentColor" d="M0 220v-14l160-8 210 9 180-10 150 8v15z"/></svg></div><span class="clock">22:00</span>
       <h2 data-en="At night they come to you">Ночью они приходят сами</h2>
       <p data-en="The infected follow noise, and on red nights they march straight to your camp. You have 25 firearms, bows, crossbows, traps and friends who will help you up when you fall.">Заражённые идут на шум, а в красные ночи направляются прямо к лагерю. У вас есть 25 видов огнестрельного оружия, луки, арбалеты, капканы и друзья, которые поднимут, если вы упадёте.</p></div>
   </section>
   <section class="day dawn">
     <button class="shot" type="button" data-shot="06-forest-master" aria-label="Открыть скриншот" data-en-label="Open the screenshot"><img src="page/06-forest-master.jpg" loading="lazy" width="1280" height="720" alt="Трое игроков против огромного Хозяина леса с рогами" data-en-alt="Three players against the huge antlered Forest Lord"></button>
-    <div class="text"><span class="clock">06:30</span>
+    <div class="text"><div class="art" aria-hidden="true"><svg class="sun" viewBox="0 0 100 100"><g class="rays" fill="#fff0b8"><path d="M46 14h8L50 0z" transform="rotate(0 50 50)"/><path d="M46 14h8L50 0z" transform="rotate(30 50 50)"/><path d="M46 14h8L50 0z" transform="rotate(60 50 50)"/><path d="M46 14h8L50 0z" transform="rotate(90 50 50)"/><path d="M46 14h8L50 0z" transform="rotate(120 50 50)"/><path d="M46 14h8L50 0z" transform="rotate(150 50 50)"/><path d="M46 14h8L50 0z" transform="rotate(180 50 50)"/><path d="M46 14h8L50 0z" transform="rotate(210 50 50)"/><path d="M46 14h8L50 0z" transform="rotate(240 50 50)"/><path d="M46 14h8L50 0z" transform="rotate(270 50 50)"/><path d="M46 14h8L50 0z" transform="rotate(300 50 50)"/><path d="M46 14h8L50 0z" transform="rotate(330 50 50)"/></g><path fill="#ffe08a" d="M50 20 71 29 80 50 71 71 50 80 29 71 20 50 29 29z"/><path fill="#fff0b8" d="M50 20 71 29 80 50 50 50zM50 50 80 50 71 71 50 80z"/></svg><svg class="heli" viewBox="0 0 140 70"><use href="#heli"/><path class="rotor" fill="#2b2b2b" d="M24 7h120v4H24z"/></svg><svg class="wood" viewBox="0 0 700 220" preserveAspectRatio="xMidYMax slice"><g class="far"><path fill="currentColor" d="M0 220v-70l120-30 150 26 160-40 130 34 140-24v104z"/><use href="#pine" x="-18" y="76" width="44" height="74"/><use href="#pine" x="28" y="54" width="57" height="96"/><use href="#pine" x="125" y="67" width="50" height="83"/><use href="#pine" x="189" y="56" width="56" height="94"/><use href="#pine" x="252" y="84" width="40" height="66"/><use href="#pine" x="330" y="59" width="55" height="91"/><use href="#pine" x="407" y="87" width="38" height="63"/><use href="#pine" x="458" y="54" width="58" height="96"/><use href="#pine" x="538" y="76" width="44" height="74"/><use href="#pine" x="598" y="82" width="41" height="68"/><use href="#pine" x="684" y="68" width="49" height="82"/></g><g class="pines"><use href="#pine" x="-54" y="28" width="112" height="186"/><use href="#pine" x="81" y="30" width="110" height="184"/><use href="#pine" x="213" y="77" width="82" height="137"/><use href="#pine" x="315" y="68" width="87" height="146"/><use href="#pine" x="435" y="51" width="98" height="163"/><use href="#pine" x="567" y="95" width="72" height="119"/><use href="#pine" x="658" y="105" width="66" height="109"/></g><path fill="currentColor" d="M0 220v-14l160-8 210 9 180-10 150 8v15z"/></svg></div><span class="clock">06:30</span>
       <h2 data-en="Hold on until the helicopter">Дождитесь вертолёта</h2>
       <p data-en="Take the radio core from the Forest Lord, build a radio tower and call for help. After one last night you can fly away, or stay and keep playing in the same world.">Отберите у Хозяина леса сердце рации, постройте радиовышку и вызовите помощь. После последней ночи можно улететь, а можно остаться и играть в том же мире дальше.</p></div>
   </section>
@@ -198,37 +344,37 @@ dialog button:hover{background:var(--fire)}
 
 <section class="band" id="shots">
   <div class="in">
-    <h2 data-en="Screenshots from the game">Скриншоты из игры</h2>
+    <h2 class="rv" data-en="Screenshots from the game">Скриншоты из игры</h2>
     <div class="wall" id="wall">
-      <button class="shot" type="button" data-shot="03-night-fight" aria-label="Открыть скриншот" data-en-label="Open the screenshot"><img src="page/03-night-fight.jpg" loading="lazy" width="1280" height="720" alt="Трое отбиваются от заражённых у костра" data-en-alt="Three players fend off the infected by a fire"></button>
-      <button class="shot" type="button" data-shot="04-boat" aria-label="Открыть скриншот" data-en-label="Open the screenshot"><img src="page/04-boat.jpg" loading="lazy" width="1280" height="720" alt="Трое в лодке на закате" data-en-alt="Three players in a boat at sunset"></button>
-      <button class="shot" type="button" data-shot="07-village" aria-label="Открыть скриншот" data-en-label="Open the screenshot"><img src="page/07-village.jpg" loading="lazy" width="1280" height="720" alt="Заброшенная деревня" data-en-alt="An abandoned village"></button>
-      <button class="shot" type="button" data-shot="09-hunting" aria-label="Открыть скриншот" data-en-label="Open the screenshot"><img src="page/09-hunting.jpg" loading="lazy" width="1280" height="720" alt="Охота на оленей с винтовкой" data-en-alt="Hunting deer with a rifle"></button>
-      <button class="shot" type="button" data-shot="10-rescue" aria-label="Открыть скриншот" data-en-label="Open the screenshot"><img src="page/10-rescue.jpg" loading="lazy" width="1280" height="720" alt="Спасательный вертолёт над лагерем" data-en-alt="A rescue helicopter above the camp"></button>
-      <button class="shot" type="button" data-shot="11-crafting" aria-label="Открыть скриншот" data-en-label="Open the screenshot"><img src="page/11-crafting.jpg" loading="lazy" width="1280" height="720" alt="Окно крафта на большом верстаке" data-en-alt="The crafting window of the large workbench"></button>
-      <button class="shot" type="button" data-shot="12-loot" aria-label="Открыть скриншот" data-en-label="Open the screenshot"><img src="page/12-loot.jpg" loading="lazy" width="1280" height="720" alt="Рюкзак и найденный шкафчик с добычей" data-en-alt="The backpack and a locker full of loot"></button>
-      <button class="shot" type="button" data-shot="01-campfire" aria-label="Открыть скриншот" data-en-label="Open the screenshot"><img src="page/01-campfire.jpg" loading="lazy" width="1280" height="720" alt="Вечер у костра с собакой" data-en-alt="An evening by the fire with the dog"></button>
+      <button class="shot" style="--d:0s" type="button" data-shot="03-night-fight" aria-label="Открыть скриншот" data-en-label="Open the screenshot"><img src="page/03-night-fight.jpg" loading="lazy" width="1280" height="720" alt="Трое отбиваются от заражённых у костра" data-en-alt="Three players fend off the infected by a fire"></button>
+      <button class="shot" style="--d:0.12s" type="button" data-shot="04-boat" aria-label="Открыть скриншот" data-en-label="Open the screenshot"><img src="page/04-boat.jpg" loading="lazy" width="1280" height="720" alt="Трое в лодке на закате" data-en-alt="Three players in a boat at sunset"></button>
+      <button class="shot" style="--d:0s" type="button" data-shot="07-village" aria-label="Открыть скриншот" data-en-label="Open the screenshot"><img src="page/07-village.jpg" loading="lazy" width="1280" height="720" alt="Заброшенная деревня" data-en-alt="An abandoned village"></button>
+      <button class="shot" style="--d:0.1s" type="button" data-shot="09-hunting" aria-label="Открыть скриншот" data-en-label="Open the screenshot"><img src="page/09-hunting.jpg" loading="lazy" width="1280" height="720" alt="Охота на оленей с винтовкой" data-en-alt="Hunting deer with a rifle"></button>
+      <button class="shot" style="--d:0.2s" type="button" data-shot="10-rescue" aria-label="Открыть скриншот" data-en-label="Open the screenshot"><img src="page/10-rescue.jpg" loading="lazy" width="1280" height="720" alt="Спасательный вертолёт над лагерем" data-en-alt="A rescue helicopter above the camp"></button>
+      <button class="shot" style="--d:0s" type="button" data-shot="11-crafting" aria-label="Открыть скриншот" data-en-label="Open the screenshot"><img src="page/11-crafting.jpg" loading="lazy" width="1280" height="720" alt="Окно крафта на большом верстаке" data-en-alt="The crafting window of the large workbench"></button>
+      <button class="shot" style="--d:0.1s" type="button" data-shot="12-loot" aria-label="Открыть скриншот" data-en-label="Open the screenshot"><img src="page/12-loot.jpg" loading="lazy" width="1280" height="720" alt="Рюкзак и найденный шкафчик с добычей" data-en-alt="The backpack and a locker full of loot"></button>
+      <button class="shot" style="--d:0.2s" type="button" data-shot="01-campfire" aria-label="Открыть скриншот" data-en-label="Open the screenshot"><img src="page/01-campfire.jpg" loading="lazy" width="1280" height="720" alt="Вечер у костра с собакой" data-en-alt="An evening by the fire with the dog"></button>
     </div>
   </div>
 </section>
 
 <section class="band more">
   <div class="in">
-    <h2 data-en="There is time for quiet things, too">Есть время и для спокойных дел</h2>
+    <h2 class="rv" data-en="There is time for quiet things, too">Есть время и для спокойных дел</h2>
     <dl>
-      <div><dt data-en="A dog">Собака</dt><dd data-en="A stray lives near the forest cabin. Feed it meat three times and it will follow you.">У лесной хижины живёт бродячий пёс. Накормите его мясом три раза, и он пойдёт за вами.</dd></div>
-      <div><dt data-en="A boat and fishing">Лодка и рыбалка</dt><dd data-en="The boat seats four, and fish bite faster from it.">В лодке четыре места, и с неё рыба клюёт быстрее.</dd></div>
-      <div><dt data-en="A garden">Огород</dt><dd data-en="Find seeds, water the beds and pick your own vegetables.">Находите семена, поливайте грядки и собирайте урожай.</dd></div>
-      <div><dt data-en="Tasks and skills">Задания и навыки</dt><dd data-en="Three shared tasks are always waiting, and skills grow from whatever you do.">Всегда ждут три общих дела, а навыки растут от того, чем вы заняты.</dd></div>
-      <div><dt data-en="Squads">Отряды</dt><dd data-en="Four colours and combat between players, if the host switches it on.">Четыре цвета и бой между игроками, если хост его включит.</dd></div>
-      <div><dt data-en="Console">Консоль</dt><dd data-en="Commands for those who would rather just play around: things, flying, weather, monsters.">Команды для тех, кто хочет просто подурачиться: вещи, полёт, погода, монстры.</dd></div>
+      <div class="rv" style="--d:0s"><svg viewBox="0 0 168 118" aria-hidden="true"><path fill="#0c2419" d="M10 104h150l-14 10H30z"/><path class="tail" fill="#b9713a" d="M40 62 22 34l8-4 20 26z"/><path fill="#c98247" d="M40 58h62l8 18-6 14H44z"/><path fill="#a5622f" d="M44 84h12v22H44zM90 84h12v22H90z"/><path fill="#efe3c8" d="M60 84h11v22H60zM76 84h11v22H76zM96 62l12 2-4 24-12-6z"/><path fill="#c98247" d="M94 30h30l4 12 14 4-4 14h-22l-14 6-10-14z"/><path fill="#7e4722" d="M94 30l10-2 2 22-12 8-6-12z"/><path fill="#c02f25" d="M92 60l22 2-2 7-20-1z"/><path fill="#1d1712" d="M138 44h7v7h-8zM118 38h5v6h-5z"/></svg><dt data-en="A dog">Собака</dt><dd data-en="A stray lives near the forest cabin. Feed it meat three times and it will follow you.">У лесной хижины живёт бродячий пёс. Накормите его мясом три раза, и он пойдёт за вами.</dd></div>
+      <div class="rv" style="--d:0.12s"><svg viewBox="0 0 168 118" aria-hidden="true"><g class="boat"><path stroke="#c9a56b" stroke-width="3" fill="none" d="M96 62 146 14"/><path stroke="#efe3c8" fill="none" d="M146 14v64"/><path fill="#d98f3e" d="M66 34h22l6 26H62z"/><path fill="#e7b48b" d="M68 18h18v16H68z"/><path fill="#6d4a2a" d="M60 18h34l-7-8H68z"/><path fill="#a1602f" d="M10 58h122l-20 34H34z"/><path fill="#74401d" d="M22 78h98l-8 14H34z"/></g><svg width="168" height="118" overflow="hidden" style="margin:0;overflow:hidden"><g class="wave"><path fill="#3f86a8" d="M-6 90l20-7 20 7 20-7 20 7 20-7 20 7 20-7 20 7 20-7 20 7 20-7 20 7v26H-6z"/></g></svg></svg><dt data-en="A boat and fishing">Лодка и рыбалка</dt><dd data-en="The boat seats four, and fish bite faster from it.">В лодке четыре места, и с неё рыба клюёт быстрее.</dd></div>
+      <div class="rv" style="--d:0.24s"><svg viewBox="0 0 168 118" aria-hidden="true"><path class="leaf" fill="#5fae4c" d="M40 78 28 44l10 8 3-20 5 20 10-8z"/><path class="leaf b" fill="#74c25a" d="M84 78 70 38l12 9 3-24 6 24 12-9z"/><path class="leaf c" fill="#5fae4c" d="M128 78 116 46l10 8 3-20 5 20 10-8z"/><path fill="#6b4326" d="M10 78h148l8 30H2z"/><path fill="#4b2d18" d="M2 108l5-18h154l5 18z"/><path fill="#f08a2c" d="M34 78h14l-7 18zM78 78h15l-7 20zM122 78h14l-7 18z"/></svg><dt data-en="A garden">Огород</dt><dd data-en="Find seeds, water the beds and pick your own vegetables.">Находите семена, поливайте грядки и собирайте урожай.</dd></div>
+      <div class="rv" style="--d:0s"><svg viewBox="0 0 168 118" aria-hidden="true"><path fill="#e9ddbf" d="M36 6l92 4-4 104-92-4z"/><path fill="#c9bb95" d="M120 100l4 14-92-4 2-6z"/><path fill="#8a5a30" d="M64 2h36v14H64z"/><path stroke="#6d6348" stroke-width="5" d="M70 36h42M70 62h36M70 88h40"/><g fill="none" stroke="#c2570f" stroke-width="6"><path class="tick" d="M44 36l7 7 12-16"/><path class="tick b" d="M44 62l7 7 12-16"/><path class="tick c" d="M44 88l7 7 12-16"/></g></svg><dt data-en="Tasks and skills">Задания и навыки</dt><dd data-en="Three shared tasks are always waiting, and skills grow from whatever you do.">Всегда ждут три общих дела, а навыки растут от того, чем вы заняты.</dd></div>
+      <div class="rv" style="--d:0.12s"><svg viewBox="0 0 168 118" aria-hidden="true"><path stroke="#8a5a30" stroke-width="5" d="M30 10v104M96 10v104"/><path class="flag" fill="#c9402c" d="M32 12h52l-10 16 10 16H32z"/><path class="flag b" fill="#3a78b8" d="M98 12h52l-10 16 10 16H98z"/><path class="flag b" fill="#e0b13a" d="M32 58h52l-10 14 10 14H32z"/><path class="flag" fill="#4f9a48" d="M98 58h52l-10 14 10 14H98z"/></svg><dt data-en="Squads">Отряды</dt><dd data-en="Four colours and combat between players, if the host switches it on.">Четыре цвета и бой между игроками, если хост его включит.</dd></div>
+      <div class="rv" style="--d:0.24s"><svg viewBox="0 0 168 118" aria-hidden="true"><path fill="#0a130e" d="M4 12h160v94H4z"/><path fill="#35483a" d="M4 12h160v16H4z"/><path fill="#f08a2c" d="M12 17h6v6h-6zM22 17h6v6h-6z"/><g font-family="Consolas,monospace" font-size="15"><text x="14" y="50" fill="#8fb98f">&gt; help</text><text class="typed" x="14" y="72" fill="#efe3c8">&gt; give boat</text><text x="14" y="94" fill="#8fb98f">&gt; _</text></g></svg><dt data-en="Console">Консоль</dt><dd data-en="Commands for those who would rather just play around: things, flying, weather, monsters.">Команды для тех, кто хочет просто подурачиться: вещи, полёт, погода, монстры.</dd></div>
     </dl>
   </div>
 </section>
 
 <section class="band paper" id="download">
   <div class="in two">
-    <div>
+    <div class="rv">
       <h2 data-en="Download version 1.11.0">Скачать версию 1.11.0</h2>
       <div class="files">
         <a class="btn" data-file href="../release/WildCamp-1.11.0-Setup.exe" download><span data-en="Installer">Установщик</span><small data-en="EXE, 36 MB">EXE, 36 МБ</small></a>
@@ -245,7 +391,7 @@ dialog button:hover{background:var(--fire)}
         <p>Windows.zip<br><code>33474fb26c0d2676e17f80b74142da59b3d9dd1348b6ad4be80bf0db3c8f536f</code></p>
       </details>
     </div>
-    <div>
+    <div class="rv" style="--d:.12s">
       <h2 data-en="How to play with friends">Как играть с друзьями</h2>
       <ol class="steps">
         <li data-en="Everyone downloads the same version of the game.">Все скачивают одну и ту же версию игры.</li>
@@ -270,10 +416,25 @@ dialog button:hover{background:var(--fire)}
 </section>
 </main>
 
-<footer><div class="in">
-  <img src="page/logo.png" width="1400" height="178" alt="Wild Camp">
-  <p data-en="Version 1.11.0. Fonts: Oswald, Roboto Condensed, Rubik Dirt, Neucha (SIL Open Font License).">Версия 1.11.0. Шрифты: Oswald, Roboto Condensed, Rubik Dirt, Neucha (SIL Open Font License).</p>
-</div></footer>
+<footer class="foot"><svg viewBox="0 0 1600 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs>
+<linearGradient id="n" x2="0" y2="1"><stop stop-color="#0b102e"/><stop offset="1" stop-color="#29406f"/></linearGradient>
+<radialGradient id="w"><stop stop-color="#ff9a34" stop-opacity=".75"/><stop offset="1" stop-color="#ff7a10" stop-opacity="0"/></radialGradient>
+<linearGradient id="b" x2="0" y2="1"><stop stop-color="#fff3c4" stop-opacity=".55"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></linearGradient></defs>
+<path fill="url(#n)" d="M0 0h1600v500H0z"/><g class="st" fill="#fff6df"><path d="M1584 178.3l2.22 3.7-2.22 3.7-2.22-3.7z"/><path d="M1248 8.4l0.96 1.6-0.96 1.6-0.96-1.6z"/><path d="M811 5.3l1.62 2.7-1.62 2.7-1.62-2.7z"/><path d="M952 133.3l1.62 2.7-1.62 2.7-1.62-2.7z"/><path d="M413 55.6l2.04 3.4-2.04 3.4-2.04-3.4z"/><path d="M185 14.4l2.16 3.6-2.16 3.6-2.16-3.6z"/><path d="M646 238.6l1.44 2.4-1.44 2.4-1.44-2.4z"/><path d="M558 230.8l1.32 2.2-1.32 2.2-1.32-2.2z"/><path d="M758 112.8l1.32 2.2-1.32 2.2-1.32-2.2z"/><path d="M1538 161.1l1.14 1.9-1.14 1.9-1.14-1.9z"/><path d="M873 162l1.7999999999999998 3-1.7999999999999998 3-1.7999999999999998-3z"/><path d="M166 40.1l1.14 1.9-1.14 1.9-1.14-1.9z"/><path d="M176 210.9l1.8599999999999999 3.1-1.8599999999999999 3.1-1.8599999999999999-3.1z"/><path d="M27 131.6l1.44 2.4-1.44 2.4-1.44-2.4z"/><path d="M978 244.2l1.08 1.8-1.08 1.8-1.08-1.8z"/><path d="M1176 223.6l2.04 3.4-2.04 3.4-2.04-3.4z"/><path d="M911 35.5l1.5 2.5-1.5 2.5-1.5-2.5z"/><path d="M1571 169.8l1.92 3.2-1.92 3.2-1.92-3.2z"/><path d="M1054 76.6l1.44 2.4-1.44 2.4-1.44-2.4z"/><path d="M1548 161.1l1.74 2.9-1.74 2.9-1.74-2.9z"/><path d="M795 132.9l1.8599999999999999 3.1-1.8599999999999999 3.1-1.8599999999999999-3.1z"/><path d="M467 102.7l1.9799999999999998 3.3-1.9799999999999998 3.3-1.9799999999999998-3.3z"/><path d="M149 123l1.7999999999999998 3-1.7999999999999998 3-1.7999999999999998-3z"/><path d="M1173 149.7l1.9799999999999998 3.3-1.9799999999999998 3.3-1.9799999999999998-3.3z"/><path d="M542 121.3l2.22 3.7-2.22 3.7-2.22-3.7z"/><path d="M200 37.4l1.56 2.6-1.56 2.6-1.56-2.6z"/><path d="M782 210.5l1.5 2.5-1.5 2.5-1.5-2.5z"/><path d="M751 180.8l1.92 3.2-1.92 3.2-1.92-3.2z"/><path d="M1356 23.7l1.38 2.3-1.38 2.3-1.38-2.3z"/><path d="M1465 64.8l1.32 2.2-1.32 2.2-1.32-2.2z"/><path d="M116 223.3l1.02 1.7-1.02 1.7-1.02-1.7z"/><path d="M1269 103.4l1.56 2.6-1.56 2.6-1.56-2.6z"/><path d="M1045 8.4l2.16 3.6-2.16 3.6-2.16-3.6z"/><path d="M628 22.6l1.44 2.4-1.44 2.4-1.44-2.4z"/><path d="M859 20.9l1.8599999999999999 3.1-1.8599999999999999 3.1-1.8599999999999999-3.1z"/><path d="M440 110.9l1.8599999999999999 3.1-1.8599999999999999 3.1-1.8599999999999999-3.1z"/><path d="M1362 170.6l1.44 2.4-1.44 2.4-1.44-2.4z"/><path d="M1251 246.7l1.9799999999999998 3.3-1.9799999999999998 3.3-1.9799999999999998-3.3z"/><path d="M195 47.4l0.96 1.6-0.96 1.6-0.96-1.6z"/><path d="M116 8.2l1.08 1.8-1.08 1.8-1.08-1.8z"/><path d="M1492 173.8l1.92 3.2-1.92 3.2-1.92-3.2z"/><path d="M454 166.4l0.96 1.6-0.96 1.6-0.96-1.6z"/><path d="M1581 65.7l1.9799999999999998 3.3-1.9799999999999998 3.3-1.9799999999999998-3.3z"/><path d="M1242 202.6l2.04 3.4-2.04 3.4-2.04-3.4z"/><path d="M651 72.4l2.16 3.6-2.16 3.6-2.16-3.6z"/><path d="M1044 24.8l1.32 2.2-1.32 2.2-1.32-2.2z"/><path d="M1413 17.4l1.56 2.6-1.56 2.6-1.56-2.6z"/><path d="M1407 204.3l2.22 3.7-2.22 3.7-2.22-3.7z"/><path d="M981 58.6l2.04 3.4-2.04 3.4-2.04-3.4z"/><path d="M112 113.9l1.8599999999999999 3.1-1.8599999999999999 3.1-1.8599999999999999-3.1z"/><path d="M1177 253.8l1.32 2.2-1.32 2.2-1.32-2.2z"/><path d="M599 65.4l2.16 3.6-2.16 3.6-2.16-3.6z"/><path d="M399 206.4l2.16 3.6-2.16 3.6-2.16-3.6z"/><path d="M133 252.2l1.08 1.8-1.08 1.8-1.08-1.8z"/><path d="M875 110.2l1.08 1.8-1.08 1.8-1.08-1.8z"/><path d="M227 189.2l1.68 2.8-1.68 2.8-1.68-2.8z"/><path d="M684 157.7l1.9799999999999998 3.3-1.9799999999999998 3.3-1.9799999999999998-3.3z"/><path d="M1221 247.8l1.32 2.2-1.32 2.2-1.32-2.2z"/><path d="M891 70.3l1.02 1.7-1.02 1.7-1.02-1.7z"/><path d="M1152 235l1.7999999999999998 3-1.7999999999999998 3-1.7999999999999998-3z"/></g><g transform="translate(1190 78)"><path fill="#f1ead2" d="M50 8 80 20 92 50 80 80 50 92 20 80 8 50 20 20z"/><path fill="#d3ccb2" d="M80 20 92 50 80 80 50 92 62 62 70 40zM30 34l12-4 6 9-8 8-11-3zM38 64l9 2 1 9-8 2-5-6z"/></g>
+<path fill="#1c3050" d="M0 340l200-90 170 60 230-100 260 110 240-80 210 70 290-90v280H0z"/>
+<g class="copter"><g class="beam"><path fill="url(#b)" d="M58 40h10l110 330H-50z"/></g><g class="heli"><use href="#heli" width="140" height="70"/><path class="rotor" fill="#10151f" d="M24 7h120v4H24z"/></g></g>
+<g style="color:#16382f"><use href="#pine" x="-44" y="298" width="61" height="102"/><use href="#pine" x="21" y="258" width="85" height="142"/><use href="#pine" x="106" y="271" width="78" height="129"/><use href="#pine" x="181" y="260" width="84" height="140"/><use href="#pine" x="209" y="234" width="100" height="166"/><use href="#pine" x="304" y="276" width="74" height="124"/><use href="#pine" x="382" y="297" width="62" height="103"/><use href="#pine" x="437" y="283" width="70" height="117"/><use href="#pine" x="534" y="272" width="77" height="128"/><use href="#pine" x="584" y="278" width="73" height="122"/><use href="#pine" x="635" y="254" width="88" height="146"/><use href="#pine" x="728" y="242" width="95" height="158"/><use href="#pine" x="787" y="256" width="87" height="144"/><use href="#pine" x="875" y="303" width="58" height="97"/><use href="#pine" x="914" y="237" width="98" height="163"/><use href="#pine" x="1013" y="253" width="88" height="147"/><use href="#pine" x="1075" y="249" width="90" height="151"/><use href="#pine" x="1148" y="235" width="99" height="165"/><use href="#pine" x="1203" y="255" width="87" height="145"/><use href="#pine" x="1298" y="259" width="85" height="141"/><use href="#pine" x="1336" y="239" width="97" height="161"/><use href="#pine" x="1419" y="287" width="68" height="113"/><use href="#pine" x="1478" y="289" width="66" height="111"/><use href="#pine" x="1589" y="304" width="58" height="96"/></g><path fill="#16382f" d="M0 500V390l300-14 420 16 430-20 450 18v110z"/>
+<g style="color:#0d2a1e"><use href="#pine" x="-72" y="195" width="165" height="275"/><use href="#pine" x="10" y="146" width="194" height="324"/><use href="#pine" x="137" y="268" width="121" height="202"/><use href="#pine" x="252" y="232" width="143" height="238"/><use href="#pine" x="365" y="237" width="140" height="233"/><g transform="translate(1190)"><use href="#pine" x="-74" y="229" width="144" height="241"/><use href="#pine" x="50" y="254" width="130" height="216"/><use href="#pine" x="113" y="152" width="191" height="318"/><use href="#pine" x="230" y="220" width="150" height="250"/><use href="#pine" x="350" y="236" width="140" height="234"/></g></g>
+<ellipse class="warm" cx="820" cy="430" rx="330" ry="120" fill="url(#w)"/>
+<path fill="#c8752c" d="M600 440 690 320 740 440z"/><path fill="#8f4c1a" d="M690 320 790 420 740 440z"/><path fill="#ffd27a" d="M640 440 690 340 706 440z"/>
+<path fill="#5a3a22" d="M792 436l50-12 4 9-50 12zM848 436l-50-12-4 9 50 12z"/><path class="flick" fill="#ff7a17" d="M798 432 806 392 816 408 824 366 834 404 842 394 846 432z"/><path class="flick b" fill="#ffd24a" d="M810 432 822 392 834 432z"/>
+<path fill="#081710" d="M0 500v-52l160-10 260 12 300-10 330 12 280-14 270 12v50z"/></svg>
+  <div class="end"><div class="in">
+    <img src="page/logo.png" width="1400" height="178" alt="Wild Camp">
+    <p data-en="Version 1.11.0. Fonts: Oswald, Roboto Condensed, Rubik Dirt, Neucha (SIL Open Font License).">Версия 1.11.0. Шрифты: Oswald, Roboto Condensed, Rubik Dirt, Neucha (SIL Open Font License).</p>
+    <button id="still" type="button"><span data-en="Turn animation off">Выключить анимацию</span><span data-en="Turn animation on">Включить анимацию</span></button>
+  </div></div>
+</footer>
 
 <dialog id="big" aria-label="Скриншот" data-en-label="Screenshot">
   <img id="full" alt="">
@@ -332,15 +493,178 @@ dialog button:hover{background:var(--fire)}
     $('full').alt = shots[now].firstElementChild.alt;
     $('count').textContent = `${now + 1} / ${shots.length}`;
   };
-  shots.forEach((s, i) => s.onclick = () => { $('video').pause(); show(i); $('big').showModal(); });
-  $('prev').onclick = () => show(now - 1);
-  $('next').onclick = () => show(now + 1);
-  $('close').onclick = () => $('big').close();
-  $('full').onclick = () => show(now + 1);
-  $('big').addEventListener('keydown', e => {
-    if (e.key === 'ArrowLeft') show(now - 1);
-    if (e.key === 'ArrowRight') show(now + 1);
+  // The small picture is shown at once and replaced when the large one has loaded.
+  const put = i => { show(i); const big = $('full').src, small = shots[now].firstElementChild; $('full').src = small.currentSrc || small.src; const l = new Image(); l.onload = () => { if ($('count').textContent.startsWith(now + 1 + ' ') && big.includes(shots[now].dataset.shot)) $('full').src = big; }; l.src = big; };
+  shots.forEach((s, i) => s.onclick = () => {
+    $('video').pause();
+    if (!document.startViewTransition || root.classList.contains('still')) { put(i); $('big').showModal(); return; }
+    const small = s.firstElementChild; small.style.viewTransitionName = 'pic';
+    document.startViewTransition(() => { small.style.viewTransitionName = ''; $('full').style.viewTransitionName = 'pic'; put(i); $('big').showModal(); })
+      .finished.finally(() => { $('full').style.viewTransitionName = ''; });
   });
+  const turn = by => { put(now + by); if (!root.classList.contains('still')) $('full').animate([{ opacity: 0, transform: `translateX(${by * 60}px)` }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.16,.9,.3,1)' }); };
+  $('prev').onclick = () => turn(-1);
+  $('next').onclick = () => turn(1);
+  $('close').onclick = () => $('big').close();
+  $('full').onclick = () => turn(1);
+  $('big').addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') turn(-1);
+    if (e.key === 'ArrowRight') turn(1);
+  });
+
+  // ---- Movement. Everything here is decoration: the page reads the same without it.
+  const calm = () => root.classList.contains('still');
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
+  // The big button on the film.
+  const film = $('video');
+  $('play').onclick = () => film.play().catch(() => { });
+  film.addEventListener('play', () => { $('play').hidden = true; });
+
+  // Things appear once, when they come into view.
+  const seen = new IntersectionObserver(list => {
+    for (const e of list) if (e.isIntersecting) { e.target.classList.add('in-view'); seen.unobserve(e.target); }
+  }, { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.rv, .wall .shot').forEach(e => seen.observe(e));
+
+  // The part of the page that is on the screen is marked in the menu.
+  const links = [...document.querySelectorAll('nav a')], places = links.map(a => document.querySelector(a.hash));
+
+  // The clock runs from the previous time of day to its own.
+  const days = [...document.querySelectorAll('.day')];
+  const minutes = t => { const [h, m] = t.split(':'); return h * 60 + +m; };
+  const text = m => String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(Math.floor(m) % 60).padStart(2, '0');
+  days.forEach((d, i) => {
+    d.clock = d.querySelector('.clock');
+    d.to = minutes(d.clock.textContent);
+    d.from = i ? minutes(days[i - 1].clock.textContent) : d.to - 180;
+    if (d.to < d.from) d.to += 1440;
+  });
+
+  const hero = document.querySelector('.hero'), scene = document.querySelector('.scene'), name = document.querySelector('.name');
+  const screen = document.querySelector('.screen'), nav = document.querySelector('nav');
+  let asked = false;
+  const place = () => {
+    asked = false;
+    const y = scrollY, h = innerHeight, top = nav.offsetHeight, still = calm();
+    nav.classList.toggle('on', y > 40);
+    let here = -1;
+    places.forEach((p, i) => { if (p.getBoundingClientRect().top < h * .45) here = i; });
+    links.forEach((a, i) => a.classList.toggle('here', i === here));
+    if (y < hero.offsetHeight) {
+      scene.style.transform = still ? '' : `translateY(${y * .28}px)`;
+      name.style.transform = still ? '' : `translateY(${y * .12}px)`;
+    }
+    const s = screen.parentNode.getBoundingClientRect();
+    screen.style.setProperty('--s', still ? 1 : (.84 + .16 * clamp((h - s.top) / (h * .85))).toFixed(4));
+    const tops = days.map(d => d.getBoundingClientRect().top);
+    days.forEach((d, i) => {
+      const come = clamp((h - tops[i]) / (h - top));                       // 0 below the screen, 1 in place
+      const gone = i + 1 < days.length ? clamp((h - tops[i + 1]) / (h - top)) : 0;
+      d.style.setProperty('--e', still ? 1 : come.toFixed(3));
+      d.style.setProperty('--p', still ? 0 : gone.toFixed(3));
+      if (come > .5) d.classList.add('seen');
+      const now = text(still ? d.to : d.from + (d.to - d.from) * clamp((come - .25) / .7));
+      if (d.clock.textContent !== now) d.clock.textContent = now;
+    });
+  };
+  const ask = () => { if (!asked) { asked = true; requestAnimationFrame(place); } };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  place();
+
+  // Pictures lean towards the mouse.
+  if (matchMedia('(hover:hover)').matches) for (const s of document.querySelectorAll('.wall .shot'))
+    s.addEventListener('pointermove', e => {
+      const r = s.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      s.style.setProperty('--ry', (x - .5) * 9 + 'deg'); s.style.setProperty('--rx', (.5 - y) * 9 + 'deg');
+      s.style.setProperty('--mx', x * 100 + '%'); s.style.setProperty('--my', y * 100 + '%');
+    });
+
+  // Keys on the paper go down when they are pressed on the keyboard.
+  const keys = { KeyW: 0, KeyA: 0, KeyS: 0, KeyD: 0, ShiftLeft: 1, ShiftRight: 1, KeyE: 2, Tab: 3, KeyC: 4, KeyB: 5, KeyM: 6, KeyV: 7 };
+  const caps = document.querySelectorAll('.keys dt');
+  addEventListener('keydown', e => caps[keys[e.code]]?.classList.add('hit'));
+  addEventListener('keyup', () => caps.forEach(c => c.classList.remove('hit')));
+
+  // The campfire. Everything is drawn in the pixels of the picture (1920 x 1080), so it stays on the fire at any size.
+  const photo = scene.querySelector('img'), board = scene.querySelector('canvas'), g = board.getContext('2d');
+  const sky = [738,375,1265,27,706,292,1685,175,1539,147,1656,15,1429,245,743,17,1819,15,922,310,1475,131,222,74,1584,69,1039,401,1680,285,245,32,1375,245,1143,352,1333,82,1275,148,909,58,168,69,1099,282,848,51,598,168,378,146,1131,89,713,279,931,91,1875,194,1040,11,1099,247,725,254,584,106,63,148,1077,269,856,399,329,255,1718,193,251,189,556,375,826,29,711,343,1386,339,773,213,97,210];
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const spark = first => ({ x: rnd(915, 1005), y: first ? rnd(420, 960) : rnd(880, 960), v: rnd(70, 190), w: rnd(0, 6), r: rnd(1.6, 4.6), l: rnd(380, 820) });
+  const sparks = Array.from({ length: 46 }, () => spark(true));
+  const flies = Array.from({ length: 16 }, () => ({ x: rnd(60, 1860), y: rnd(560, 960), a: rnd(0, 6), b: rnd(0, 6), s: rnd(.25, .6) }));
+  const tongues = [[930, 34, 880, '#ff7a17', 1.3], [986, 34, 872, '#ff7a17', 4.1], [962, 46, 790, '#ff941f', 0], [944, 24, 838, '#ffab2e', 2.2], [975, 24, 826, '#ffa526', 5.2], [963, 15, 784, '#ffe14a', .7]];
+  let shot = { t: -1 }, wait = 3, last = 0, looks = true, going = false;
+  const draw = now => {
+    going = false;
+    if (!looks || calm()) { last = 0; if (calm()) g.clearRect(0, 0, 1e5, 1e5); return; }
+    const t = now / 1000, dt = last ? Math.min(.05, t - last) : 0; last = t;
+    const w = scene.clientWidth, h = scene.clientHeight, d = Math.min(1.5, devicePixelRatio || 1);
+    const bw = Math.round(w * d), bh = Math.round(h * d);
+    if (board.width !== bw || board.height !== bh) { board.width = bw; board.height = bh; }
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, bw, bh);
+    const k = Math.max(w / 1920, h / 1080), px = parseFloat(getComputedStyle(photo).objectPosition) / 100;
+    g.setTransform(k * d, 0, 0, k * d, (w - 1920 * k) * px * d, (h - 1080 * k) * d);
+
+    for (let i = 0; i < sky.length; i += 2) {
+      const a = .5 + .5 * Math.sin(t * (1 + i % 7 * .23) + i);
+      g.globalAlpha = a * .9; g.fillStyle = '#fff6df';
+      const r = 1.4 + (i % 5) * .45; g.beginPath(); g.moveTo(sky[i], sky[i + 1] - r * 1.6); g.lineTo(sky[i] + r, sky[i + 1]); g.lineTo(sky[i], sky[i + 1] + r * 1.6); g.lineTo(sky[i] - r, sky[i + 1]); g.fill();
+    }
+    wait -= dt;
+    if (wait < 0) { shot = { t: 0, x: rnd(500, 1400), y: rnd(20, 110), s: Math.random() < .5 ? -1 : 1 }; wait = rnd(6, 13); }
+    if (shot.t >= 0 && shot.t < 1) {
+      shot.t += dt * 1.1; const x = shot.x + shot.s * shot.t * 420, y = shot.y + shot.t * 120;
+      const f = g.createLinearGradient(x, y, x - shot.s * 150, y - 43); f.addColorStop(0, '#fff'); f.addColorStop(1, 'rgba(255,255,255,0)');
+      g.globalAlpha = Math.max(0, Math.sin(Math.PI * Math.min(1, shot.t))); g.strokeStyle = f; g.lineWidth = 3; g.beginPath(); g.moveTo(x, y); g.lineTo(x - shot.s * 150, y - 43); g.stroke();
+    }
+
+    g.globalCompositeOperation = 'lighter';
+    const beat = .5 + .22 * Math.sin(t * 7.3) + .16 * Math.sin(t * 11.9 + 1) + .12 * Math.sin(t * 3.1);
+    const glow = g.createRadialGradient(958, 930, 20, 958, 930, 660);
+    glow.addColorStop(0, 'rgba(255,150,40,.55)'); glow.addColorStop(.35, 'rgba(230,110,20,.2)'); glow.addColorStop(1, 'rgba(200,80,0,0)');
+    g.globalAlpha = .28 + .4 * beat; g.fillStyle = glow; g.fillRect(298, 270, 1320, 1320);
+    g.globalCompositeOperation = 'source-over';
+
+    // the tongues never drop below the painted flame, so it is always covered
+    g.globalAlpha = 1;
+    for (const [x, r, tip, c, o] of tongues) {
+      const up = tip - 26 * (1 + Math.sin(t * 6.1 + o)) - 12 * (1 + Math.sin(t * 9.7 + o * 2)), side = 9 * Math.sin(t * 4.3 + o) + 5 * Math.sin(t * 8.9 + o);
+      const low = 966, mid = (up + low) / 2;
+      g.fillStyle = c; g.beginPath(); g.moveTo(x - r, low); g.lineTo(x - r * .78 + side * .3, mid + 30); g.lineTo(x + side, up); g.lineTo(x + r * .78 + side * .3, mid + 22); g.lineTo(x + r, low); g.fill();
+    }
+
+    g.globalCompositeOperation = 'lighter';
+    sparks.forEach((s, i) => {
+      s.y -= s.v * dt; s.x += Math.sin(t * 2 + s.w) * 26 * dt;
+      const life = (960 - s.y) / s.l;
+      if (life > 1) return void (sparks[i] = spark(false));
+      g.globalAlpha = Math.min(1, (1 - life) * 1.6); g.fillStyle = life < .4 ? '#ffc65a' : '#ff7a2a';
+      const r = s.r * (1 - life * .5), a = t * 2 + s.w; g.beginPath(); g.moveTo(s.x + Math.cos(a) * r * 1.5, s.y + Math.sin(a) * r * 1.5); g.lineTo(s.x + Math.cos(a + 2.1) * r, s.y + Math.sin(a + 2.1) * r); g.lineTo(s.x + Math.cos(a + 4.2) * r, s.y + Math.sin(a + 4.2) * r); g.fill();
+    });
+    for (const f of flies) {
+      const x = f.x + Math.sin(t * f.s + f.a) * 70, y = f.y + Math.sin(t * f.s * 1.7 + f.b) * 34, a = Math.max(0, Math.sin(t * 1.3 * f.s * 2 + f.b));
+      g.fillStyle = '#d8ff6a'; g.globalAlpha = a * .22; g.beginPath(); g.arc(x, y, 13, 0, 7); g.fill();
+      g.globalAlpha = a; g.beginPath(); g.arc(x, y, 2.8, 0, 7); g.fill();
+    }
+    g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+    go();
+  };
+  const go = () => { if (!going) { going = true; requestAnimationFrame(draw); } };
+  const eye = new IntersectionObserver(l => { looks = l[l.length - 1].isIntersecting; if (looks) go(); });
+  eye.observe(hero);
+
+  // Animations of a part that is not on the screen are stopped.
+  const rest = new IntersectionObserver(l => { for (const e of l) for (const a of e.target.getAnimations({ subtree: true })) if (a instanceof CSSAnimation && a.effect.getTiming().iterations === Infinity) e.isIntersecting ? a.play() : a.pause(); });
+  document.querySelectorAll('.day, .film, .more, .foot').forEach(e => rest.observe(e));
+
+  // The visitor can switch the movement off.
+  $('wake').onclick = $('still').onclick = () => {
+    const on = root.classList.toggle('still');
+    try { localStorage.setItem('still', on ? '1' : '0'); } catch { }
+    place(); go();
+  };
 }
 </script>
 </body>

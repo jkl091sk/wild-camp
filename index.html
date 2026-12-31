@@ -94,8 +94,8 @@ nav button:hover{background:rgba(253,238,218,.16)}
 .scene h2{max-width:13em;margin:4px 0 14px}
 .scene p{max-width:35em;text-wrap:pretty}
 .sky,.hours{display:none}
-.live .day{height:520vh;position:relative}
-.live .stage{position:sticky;top:0;height:100svh;min-height:520px;overflow:hidden;background:var(--deep)}
+.live .day{position:relative}
+.live .stage{position:relative;height:100svh;min-height:520px;overflow:hidden;background:var(--deep)}
 .live .scene{position:absolute;inset:0;min-height:0;opacity:0;visibility:hidden;transition:opacity 1s,visibility 0s 1s}
 .live .scene.on{opacity:1;visibility:visible;transition:opacity 1s,visibility 0s}
 .live .scene video{transform:scale(1.14);transition:transform 2.4s var(--e)}
@@ -411,24 +411,34 @@ dialog span{min-width:64px;text-align:center}
     if (!live()) return;
     if (y < H * 1.1) $('top').style.setProperty('--s', clamp(y / H).toFixed(3));
     $('screen').style.setProperty('--z', clamp((H - $('screen').getBoundingClientRect().top) / (H * .8)).toFixed(3));
-    const d = $('game').getBoundingClientRect();
-    if (d.top < H && d.bottom > 0) {
-      const p = clamp(-d.top / (d.height - H)) * 4, i = Math.min(3, Math.floor(p)), f = p - i;
-      if (i !== act) { act = i; scenes.forEach((s, k) => s.classList.toggle('on', k === i)); sort(); }
-      hours.forEach((b, k) => { b.classList.toggle('on', k === i); b.firstElementChild.style.setProperty('--f', clamp(p - k).toFixed(3)); });
-      const g = clamp((f - .6) / .4), m = Math.round(stops[i] + (stops[Math.min(3, i + 1)] - stops[i]) * g * g * (3 - 2 * g)) % 1440;
-      $('clock').textContent = String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
-      const day = m >= 330 && m < 1230, a = Math.PI * (day ? (m - 330) / 900 : ((m + 1440 - 1230) % 1440) / 540);
-      $('orb').setAttribute('cx', (100 - 100 * Math.cos(a)).toFixed(1));
-      $('orb').setAttribute('cy', (100 - 100 * Math.sin(a)).toFixed(1));
-      $('orb').setAttribute('fill', day ? '#ffc861' : '#e6ecff');
-    }
+    roll();
   };
   let asked = false;
   const ask = () => { if (!asked) { asked = true; requestAnimationFrame(() => { asked = false; place(); }); } };
   addEventListener('scroll', ask, { passive: true });
   addEventListener('resize', ask);
-  hours.forEach((b, i) => b.onclick = () => { const g = $('game'); scrollTo({ top: g.offsetTop + (g.offsetHeight - innerHeight) * (i + .3) / 4 }); });
+
+  // A day in the game: one ordinary screen. The scenes change by themselves while it is seen; a chosen hour stays.
+  let hour = 0, held = false, rolling = false, last = 0;
+  const stand = () => {
+    const i = Math.min(3, Math.floor(hour)), f = hour - i;
+    if (i !== act) { act = i; scenes.forEach((s, k) => s.classList.toggle('on', k === i)); sort(); }
+    hours.forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-pressed', k === i); b.firstElementChild.style.setProperty('--f', k === i && held ? 1 : clamp(hour - k).toFixed(3)); });
+    const g = held ? 0 : clamp((f - .84) / .16), end = i < 3 ? stops[i + 1] : stops[0] + 1440;
+    const m = Math.round(stops[i] + (end - stops[i]) * g * g * (3 - 2 * g)) % 1440;
+    $('clock').textContent = String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+    const day = m >= 330 && m < 1230, a = Math.PI * (day ? (m - 330) / 900 : ((m + 1440 - 1230) % 1440) / 540);
+    $('orb').setAttribute('cx', (100 - 100 * Math.cos(a)).toFixed(1));
+    $('orb').setAttribute('cy', (100 - 100 * Math.sin(a)).toFixed(1));
+    $('orb').setAttribute('fill', day ? '#ffc861' : '#e6ecff');
+  };
+  const roll = () => {
+    const d = $('game').getBoundingClientRect();
+    if (rolling || held || !live() || d.top > innerHeight * .6 || d.bottom < innerHeight * .4) return;
+    rolling = true; last = performance.now();
+    requestAnimationFrame(now => { rolling = false; if (held) return; hour = (hour + Math.min(100, Math.max(0, now - last)) / 7000) % 4; stand(); roll(); });
+  };
+  hours.forEach((b, i) => b.onclick = () => { held = true; hour = i; stand(); });
 
   // The opening leans a little after the mouse.
   let mx = 0, my = 0, tx = 0, ty = 0, leaning = false;
@@ -488,7 +498,7 @@ dialog span{min-width:64px;text-align:center}
     name(); place(); fan(); sort();
   };
   strip.scrollLeft = shots[1].offsetLeft + shots[1].offsetWidth / 2 - strip.clientWidth / 2;
-  place(); fan();
+  stand(); place(); fan();
 }
 </script>
 </body>

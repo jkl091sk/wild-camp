@@ -64,8 +64,6 @@ nav button:hover{background:rgba(253,238,218,.16)}
 .hero h1 span{display:block;font-size:clamp(26px,2.7vw,42px);color:var(--gold);margin:16px 0 14px}
 .hero p{max-width:27em;font-size:clamp(19px,1.45vw,22px);text-wrap:pretty}
 .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-#wake{display:none;min-height:44px;margin-top:14px;padding:4px 2px;font:500 18px var(--os);color:var(--gold);text-decoration:underline;text-underline-offset:5px}
-.js.still #wake{display:block}
 @keyframes rise{from{opacity:0;transform:translateY(46px)}}
 @keyframes light{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
 .live .hero h1 img{-webkit-mask:linear-gradient(100deg,#000 40%,transparent 60%) 0 0/260% 100%;mask:linear-gradient(100deg,#000 40%,transparent 60%) 0 0/260% 100%;animation:light 2s .2s var(--e) both}
@@ -234,7 +232,6 @@ dialog span{min-width:64px;text-align:center}
       <a class="btn" data-file href="../release/WildCamp-1.11.0-Setup.exe" download data-en="Download for Windows, 36 MB">Скачать для Windows, 36 МБ</a>
       <a class="btn quiet" id="watch" href="#film"><svg viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0 14 8 0 16z"/></svg><span data-en="Watch the trailer">Смотреть ролик</span></a>
     </div>
-    <button id="wake" type="button" data-en="Turn animation on">Включить анимацию</button>
   </div>
 </header>
 
@@ -484,7 +481,7 @@ dialog span{min-width:64px;text-align:center}
   addEventListener('keyup', press(false));
   addEventListener('blur', () => caps.forEach(c => c.classList.remove('down')));
 
-  $('still').onclick = $('wake').onclick = () => {
+  $('still').onclick = () => {
     const on = !live();
     root.classList.toggle('live', on); root.classList.toggle('still', !on);
     keep('still', on ? '0' : '1');

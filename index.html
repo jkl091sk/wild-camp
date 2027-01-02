@@ -2,10 +2,10 @@
 <html lang="ru">
 <!--
   Страница игры WILD CAMP для GitHub Pages.
-  Установщик и ZIP лежат не здесь, а в выпуске (Releases) с меткой v1.14.0.
+  Установщик лежит не здесь, а в выпуске (Releases) с меткой v1.15.0.
   Адрес выпуска страница узнаёт сама по адресу сайта вида ИМЯ.github.io/РЕПОЗИТОРИЙ.
   Если сайт откроется на своём домене, впишите репозиторий в строке const repo в конце файла.
-  Новая версия игры: замените в этом файле «1.14.0», размеры и контрольные суммы.
+  Новая версия игры: замените в этом файле «1.15.0», размеры и контрольные суммы.
   Русский текст написан прямо в странице, английский в data-en.
 -->
 <head>
@@ -150,7 +150,6 @@ nav button:hover{background:rgba(253,238,218,.16)}
 .files{display:grid;gap:12px;margin-bottom:22px}
 .files .btn{justify-content:space-between;min-height:76px;font-size:25px;background:var(--ink);color:var(--sand)}
 .files .btn small{font:400 18px RC,sans-serif}
-.files .btn+.btn{min-height:62px;font-size:21px;background:#fff6e4;color:var(--ink)}
 .files .btn:hover{background:#c04a17;color:#fff}
 details{margin-top:24px}summary{cursor:pointer;min-height:44px;display:list-item;padding-block:8px}
 code{font:15px/1.4 Consolas,monospace;overflow-wrap:anywhere}
@@ -229,7 +228,7 @@ dialog span{min-width:64px;text-align:center}
     <h1><img src="page/logo.png" width="1400" height="178" alt="Wild Camp"><span data-en="The last days">Последние дни</span></h1>
     <p data-en="Co-op forest survival for 1 to 8 players. Build a camp, search abandoned places and stay close to the fire when night falls.">Кооперативное выживание в лесу, до 8&nbsp;игроков. Стройте лагерь, обыскивайте брошенные места и держитесь у костра, когда приходит ночь.</p>
     <div class="go">
-      <a class="btn" data-file href="../release/WildCamp-1.14.0-Setup.exe" download data-en="Download for Windows, 43 MB">Скачать для Windows, 43 МБ</a>
+      <a class="btn" data-file href="../release/WildCamp-1.15.0-Setup.exe" download data-en="Download for Windows, 43 MB">Скачать для Windows, 43 МБ</a>
       <a class="btn quiet" id="watch" href="#film"><svg viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0 14 8 0 16z"/></svg><span data-en="Watch the trailer">Смотреть ролик</span></a>
     </div>
   </div>
@@ -251,7 +250,7 @@ dialog span{min-width:64px;text-align:center}
     <p data-en="Villages, a hospital, a factory, a mine and the Granite bunker hold food, blueprints and the papers of Doctor Lebedev. Every new world has its own map, and the loot differs each time.">В деревнях, больнице, на заводе, в руднике и бункере «Гранит» лежат еда, чертежи и бумаги доктора Лебедева. В каждом новом мире своя карта, а добыча каждый раз другая.</p></div></article>
   <article class="scene"><video muted loop playsinline preload="none" data-clip="night" poster="page/clip-night.jpg" aria-hidden="true"></video><div class="in"><time>22:00</time>
     <h2 data-en="At night they come to you">Ночью они приходят сами</h2>
-    <p data-en="The infected follow noise, and on red nights they march straight to your camp. You have 25 firearms, bows, crossbows, traps and friends who will help you up when you fall.">Заражённые идут на шум, а в красные ночи направляются прямо к лагерю. У вас есть 25 видов огнестрельного оружия, луки, арбалеты, капканы и друзья, которые поднимут, если вы упадёте.</p></div></article>
+    <p data-en="The infected follow noise, and on red nights they march straight to your camp. You have 25 firearms with sights, silencers and other attachments, bows, crossbows, traps and friends who will help you up when you fall.">Заражённые идут на шум, а в красные ночи направляются прямо к лагерю. У вас есть 25 видов огнестрельного оружия с прицелами, глушителями и другими обвесами, луки, арбалеты, капканы и друзья, которые поднимут, если вы упадёте.</p></div></article>
   <article class="scene"><video muted loop playsinline preload="none" data-clip="heli" poster="page/clip-heli.jpg" aria-hidden="true"></video><div class="in"><time>07:12</time>
     <h2 data-en="Hold on until the helicopter">Дождитесь вертолёта</h2>
     <p data-en="Take the radio core from the Forest Lord, build a radio tower and call for help. After one last night you can fly away, or stay and keep playing in the same world.">Отберите у Хозяина леса сердце рации, постройте радиовышку и вызовите помощь. После последней ночи можно улететь, а можно остаться и играть в том же мире дальше.</p></div></article>
@@ -293,20 +292,16 @@ dialog span{min-width:64px;text-align:center}
 
 <section class="get" id="download"><div class="in">
   <div>
-    <h2 data-en="Download version 1.14.0">Скачать версию 1.14.0</h2>
+    <h2 data-en="Download version 1.15.0">Скачать версию 1.15.0</h2>
     <div class="files">
-      <a class="btn" data-file href="../release/WildCamp-1.14.0-Setup.exe" download><span data-en="Installer">Установщик</span><small data-en="EXE, 43 MB">EXE, 43 МБ</small></a>
-      <a class="btn" data-file href="../release/WildCamp-1.14.0-Windows.zip" download><span data-en="Without installing">Без установки</span><small data-en="ZIP, 53 MB">ZIP, 53 МБ</small></a>
+      <a class="btn" data-file href="../release/WildCamp-1.15.0-Setup.exe" download><span data-en="Installer">Установщик</span><small data-en="EXE, 43 MB">EXE, 43 МБ</small></a>
     </div>
     <p data-en="For Windows 10 or 11 (64-bit), about 120 MB on the disk. English and Russian. For slower computers there is a low graphics setting.">Для Windows 10 или 11 (64-бит), около 120 МБ на диске. Русский и английский языки. Для слабых компьютеров есть низкое качество графики.</p>
     <h3 data-en="If Windows shows a blue window">Если Windows покажет синее окно</h3>
     <p data-en="The game has no paid digital signature, so Windows may warn that it does not know the program. Choose “More info”, then “Run anyway”.">У игры нет платной цифровой подписи, поэтому Windows может предупредить, что не знает эту программу. Нажмите «Подробнее», затем «Выполнить в любом случае».</p>
-    <h3 data-en="If you chose the ZIP">Если вы выбрали ZIP</h3>
-    <p data-en="Unpack the whole archive into an ordinary folder and start WildCamp.exe. The game does not run from inside the archive.">Распакуйте архив целиком в обычную папку и запустите WildCamp.exe. Прямо из архива игра не запустится.</p>
     <details>
-      <summary data-en="Checksums (SHA-256)">Контрольные суммы (SHA-256)</summary>
-      <p>Setup.exe<br><code>189e9965dd64d48267603c06fcf9b01c7eb0d7cd2848e514b28c937e4378c53b</code></p>
-      <p>Windows.zip<br><code>cb9ba0ed1f2b4408bb27ec9b61d73f8de144b1f22a07748fcf5a4078d20d75ab</code></p>
+      <summary data-en="Checksum (SHA-256)">Контрольная сумма (SHA-256)</summary>
+      <p>Setup.exe<br><code>0ea90c9e8e4367c56bb3a4d376390dcfebb06549976cc5455fa3cf06fcfa9404</code></p>
     </details>
   </div>
   <div>
@@ -335,7 +330,7 @@ dialog span{min-width:64px;text-align:center}
 
 <footer><div class="in">
   <img src="page/logo.png" width="1400" height="178" alt="Wild Camp">
-  <p data-en="Version 1.14.0. Fonts: Oswald, Roboto Condensed, Rubik Dirt, Neucha (SIL Open Font License).">Версия 1.14.0. Шрифты: Oswald, Roboto Condensed, Rubik Dirt, Neucha (SIL Open Font License).</p>
+  <p data-en="Version 1.15.0. Fonts: Oswald, Roboto Condensed, Rubik Dirt, Neucha (SIL Open Font License).">Версия 1.15.0. Шрифты: Oswald, Roboto Condensed, Rubik Dirt, Neucha (SIL Open Font License).</p>
   <button id="still" type="button"></button>
 </div></footer>
 
@@ -356,7 +351,7 @@ dialog span{min-width:64px;text-align:center}
 
   // The game is downloaded from the release of the same repository.
   const repo = '';           // for a site on its own domain: 'name/repository'
-  const tag = 'v1.14.0';
+  const tag = 'v1.15.0';
   const host = location.hostname, part = location.pathname.split('/')[1];
   const from = repo || (host.endsWith('.github.io') ? host.split('.')[0] + '/' + (part && !part.includes('.') ? part : host) : '');
   if (from) for (const a of all('[data-file]'))

@@ -2,10 +2,10 @@
 <html lang="ru">
 <!--
   Страница игры WILD CAMP для GitHub Pages.
-  Установщик лежит не здесь, а в выпуске (Releases) с меткой v1.15.1.
+  Установщик лежит не здесь, а в выпуске (Releases) с меткой v1.16.0.
   Адрес выпуска страница узнаёт сама по адресу сайта вида ИМЯ.github.io/РЕПОЗИТОРИЙ.
   Если сайт откроется на своём домене, впишите репозиторий в строке const repo в конце файла.
-  Новая версия игры: замените в этом файле «1.15.1», размеры и контрольные суммы.
+  Новая версия игры: замените в этом файле «1.16.0», размеры и контрольные суммы.
   Русский текст написан прямо в странице, английский в data-en.
 -->
 <head>
@@ -228,7 +228,7 @@ dialog span{min-width:64px;text-align:center}
     <h1><img src="page/logo.png" width="1400" height="178" alt="Wild Camp"><span data-en="The last days">Последние дни</span></h1>
     <p data-en="Co-op forest survival for 1 to 8 players. Build a camp, search abandoned places and stay close to the fire when night falls.">Кооперативное выживание в лесу, до 8&nbsp;игроков. Стройте лагерь, обыскивайте брошенные места и держитесь у костра, когда приходит ночь.</p>
     <div class="go">
-      <a class="btn" data-file href="../release/WildCamp-1.15.1-Setup.exe" download data-en="Download for Windows, 43 MB">Скачать для Windows, 43 МБ</a>
+      <a class="btn" data-file href="../release/WildCamp-1.16.0-Setup.exe" download data-en="Download for Windows, 43 MB">Скачать для Windows, 43 МБ</a>
       <a class="btn quiet" id="watch" href="#film"><svg viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0 14 8 0 16z"/></svg><span data-en="Watch the trailer">Смотреть ролик</span></a>
     </div>
   </div>
@@ -292,16 +292,16 @@ dialog span{min-width:64px;text-align:center}
 
 <section class="get" id="download"><div class="in">
   <div>
-    <h2 data-en="Download version 1.15.1">Скачать версию 1.15.1</h2>
+    <h2 data-en="Download version 1.16.0">Скачать версию 1.16.0</h2>
     <div class="files">
-      <a class="btn" data-file href="../release/WildCamp-1.15.1-Setup.exe" download><span data-en="Installer">Установщик</span><small data-en="EXE, 43 MB">EXE, 43 МБ</small></a>
+      <a class="btn" data-file href="../release/WildCamp-1.16.0-Setup.exe" download><span data-en="Installer">Установщик</span><small data-en="EXE, 43 MB">EXE, 43 МБ</small></a>
     </div>
     <p data-en="For Windows 10 or 11 (64-bit), about 120 MB on the disk. English and Russian. For slower computers there is a low graphics setting.">Для Windows 10 или 11 (64-бит), около 120 МБ на диске. Русский и английский языки. Для слабых компьютеров есть низкое качество графики.</p>
     <h3 data-en="If Windows shows a blue window">Если Windows покажет синее окно</h3>
     <p data-en="The game has no paid digital signature, so Windows may warn that it does not know the program. Choose “More info”, then “Run anyway”.">У игры нет платной цифровой подписи, поэтому Windows может предупредить, что не знает эту программу. Нажмите «Подробнее», затем «Выполнить в любом случае».</p>
     <details>
       <summary data-en="Checksum (SHA-256)">Контрольная сумма (SHA-256)</summary>
-      <p>Setup.exe<br><code>f2ef151d69c2f7b3a0597e7e067ccb23c6f835026e9d5bb5537608b9b1ed3be0</code></p>
+      <p>Setup.exe<br><code>4169dbdad94358848a14f1a72ccb8a18d1e23de3a92dc804a7089a9c7461799f</code></p>
     </details>
   </div>
   <div>
@@ -330,7 +330,7 @@ dialog span{min-width:64px;text-align:center}
 
 <footer><div class="in">
   <img src="page/logo.png" width="1400" height="178" alt="Wild Camp">
-  <p data-en="Version 1.15.1. Fonts: Oswald, Roboto Condensed, Rubik Dirt, Neucha (SIL Open Font License).">Версия 1.15.1. Шрифты: Oswald, Roboto Condensed, Rubik Dirt, Neucha (SIL Open Font License).</p>
+  <p data-en="Version 1.16.0. Fonts: Oswald, Roboto Condensed, Rubik Dirt, Neucha (SIL Open Font License).">Версия 1.16.0. Шрифты: Oswald, Roboto Condensed, Rubik Dirt, Neucha (SIL Open Font License).</p>
   <button id="still" type="button"></button>
 </div></footer>
 
@@ -351,7 +351,7 @@ dialog span{min-width:64px;text-align:center}
 
   // The game is downloaded from the release of the same repository.
   const repo = '';           // for a site on its own domain: 'name/repository'
-  const tag = 'v1.15.1';
+  const tag = 'v1.16.0';
   const host = location.hostname, part = location.pathname.split('/')[1];
   const from = repo || (host.endsWith('.github.io') ? host.split('.')[0] + '/' + (part && !part.includes('.') ? part : host) : '');
   if (from) for (const a of all('[data-file]'))
